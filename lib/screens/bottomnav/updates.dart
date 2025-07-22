@@ -55,7 +55,7 @@ class _UpdatesState extends State<Updates> {
     },
   ];
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
     return DefaultTabController(
       length: 5,
       child: Scaffold(
