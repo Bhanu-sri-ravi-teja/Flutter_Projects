@@ -2,6 +2,7 @@
 
 import 'package:demo/screens/bottomnav/community.dart';
 import 'package:demo/screens/bottomnav/home.dart';
+import 'package:demo/screens/bottomnav/homepage.dart';
 import 'package:demo/screens/bottomnav/more.dart';
 import 'package:demo/screens/bottomnav/updates.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class _BottomnavState extends State<Bottomnav> {
       selectedindex=index;
     });
   }
-final List pages=[HomeScreen(),Updates(),Community(),More()];
+final List pages=[HomePage(),Updates(),Community(),More()];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
