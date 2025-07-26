@@ -9,7 +9,7 @@ class NearbyHospitalsHelper {
       var status = await Permission.location.request();
       if (!status.isGranted) {
         throw Exception('Location permission denied');
-      }
+      } //-----------
 
       // Get current location
       Position position = await Geolocator.getCurrentPosition(
