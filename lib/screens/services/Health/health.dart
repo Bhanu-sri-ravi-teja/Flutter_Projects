@@ -1,3 +1,4 @@
+import 'package:demo/screens/services/Health/HealthScore/score.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:demo/screens/services/Health/nearHospitals.dart';
@@ -226,11 +227,12 @@ class _HealthState extends State<Health> {
                       return GestureDetector(
                         onTap: () {
                           if (tile["name"] == "Nearby Clinics") {
+                            NearbyHospitalsHelper.openNearbyHospitals();
+                          }
+                          if (tile["name"] == "Health Score") {
                             Navigator.push(
                               context,
-                              MaterialPageRoute(
-                                builder: (_) => NearbyHospitalsScreen(),
-                              ),
+                              MaterialPageRoute(builder: (_) => Score()),
                             );
                           }
                         },
