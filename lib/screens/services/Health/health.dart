@@ -92,36 +92,36 @@ class _HealthState extends State<Health> {
                 children: [
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
+                    spacing: 10,
                     children: [
-                      SizedBox(height: 15),
                       Text(
                         ' Health Tips',
                         style: GoogleFonts.poppins(
                           textStyle: TextStyle(
-                            fontSize: 26,
+                            fontSize: 32,
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12.0, right: 10),
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            // backgroundColor: Color.fromARGB(255, 239, 71, 37),
-                            side: BorderSide(
-                              color: Color.fromARGB(255, 239, 71, 37),
-                            ),
-
-                            minimumSize: Size(70, 30),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          // backgroundColor: Color.fromARGB(255, 239, 71, 37),
+                          side: BorderSide(
+                            color: Color.fromARGB(255, 239, 71, 37),
                           ),
 
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => Health()),
-                            );
-                          },
+                          minimumSize: Size(70, 30),
+                        ),
+
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Health()),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
                           child: Text(
                             "Hygiene",
                             style: GoogleFonts.poppins(
@@ -135,24 +135,24 @@ class _HealthState extends State<Health> {
                         ),
                       ),
 
-                      Padding(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            // backgroundColor: Color.fromARGB(255, 239, 71, 37),
-                            side: BorderSide(
-                              color: Color.fromARGB(255, 25, 137, 34),
-                            ),
-
-                            minimumSize: Size(70, 30),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          // backgroundColor: Color.fromARGB(255, 239, 71, 37),
+                          side: BorderSide(
+                            color: Color.fromARGB(255, 25, 137, 34),
                           ),
 
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => Health()),
-                            );
-                          },
+                          minimumSize: Size(70, 30),
+                        ),
+
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Health()),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
                           child: Text(
                             "Nutrition",
                             style: GoogleFonts.poppins(
@@ -166,24 +166,24 @@ class _HealthState extends State<Health> {
                         ),
                       ),
 
-                      Padding(
-                        padding: const EdgeInsets.only(right: 10),
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            // backgroundColor: Color.fromARGB(255, 239, 71, 37),
-                            side: BorderSide(
-                              color: Color.fromARGB(255, 245, 255, 138),
-                            ),
-
-                            minimumSize: Size(70, 30),
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          // backgroundColor: Color.fromARGB(255, 239, 71, 37),
+                          side: BorderSide(
+                            color: Color.fromARGB(255, 245, 255, 138),
                           ),
 
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => Health()),
-                            );
-                          },
+                          minimumSize: Size(70, 30),
+                        ),
+
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Health()),
+                          );
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
                           child: Text(
                             "Exercise",
                             style: GoogleFonts.poppins(
@@ -224,7 +224,7 @@ class _HealthState extends State<Health> {
                     ),
                     itemBuilder: (context, index) {
                       final Map tile = tiles[index];
-                      return GestureDetector(
+                      return InkWell(
                         onTap: () {
                           if (tile["name"] == "Nearby Clinics") {
                             NearbyHospitalsHelper.openNearbyHospitals();

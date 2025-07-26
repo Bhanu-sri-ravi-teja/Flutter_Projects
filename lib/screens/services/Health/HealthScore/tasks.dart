@@ -23,21 +23,20 @@ class _TasksState extends State<Tasks> {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Checkbox(
           activeColor: Colors.amber,
-            side: BorderSide(
-              color: Colors.black,
-              width: 2,
-            ),
-            checkColor: Colors.black,
-            value: isSelected, onChanged: (val) {
-          setState(() {
-            isSelected = !isSelected;
-          });
-        }),
-        SizedBox(width: 8,),
+          side: BorderSide(color: Colors.black, width: 2),
+          checkColor: Colors.black,
+          value: isSelected,
+          onChanged: (val) {
+            setState(() {
+              isSelected = !isSelected;
+            });
+          },
+        ),
+        SizedBox(width: 8),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

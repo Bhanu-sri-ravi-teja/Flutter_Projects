@@ -41,11 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Colors.white,
-            Colors.white,
-            Colors.white,
-          ],
+          colors: [Colors.white, Colors.white, Colors.white],
         ),
       ),
       child: Scaffold(
@@ -72,10 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
             // ✅ Weather Card integrated here
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: SizedBox(
-                height: 400,
-                child: WeatherCard(),
-              ),
+              child: SizedBox(height: 400, child: WeatherCard()),
             ),
 
             SizedBox(height: 10),
@@ -102,10 +95,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
                   children: [
-                    _gridTile("Agriculture", "assets/images/agri.png", Agriculture()),
+                    _gridTile(
+                      "Agriculture",
+                      "assets/images/agri.png",
+                      Agriculture(),
+                    ),
                     _gridTile("Events", "assets/images/events.png", Events()),
                     _gridTile("Market", "assets/images/market.png", Market()),
-                    _gridTile("More", "assets/images/more.png", Moreservices(), countY: 2.4),
+                    _gridTile(
+                      "More",
+                      "assets/images/more.png",
+                      Moreservices(),
+                      countY: 2.4,
+                    ),
                     _gridTile("Health", "assets/images/health.png", Health()),
                   ],
                 ),
@@ -118,13 +120,21 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  StaggeredGridTile _gridTile(String title, String image, Widget screen, {double countY = 1.2}) {
+  StaggeredGridTile _gridTile(
+    String title,
+    String image,
+    Widget screen, {
+    double countY = 1.2,
+  }) {
     return StaggeredGridTile.count(
       crossAxisCellCount: 2,
       mainAxisCellCount: countY,
-      child: GestureDetector(
+      child: InkWell(
         onTap: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => screen));
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => screen),
+          );
         },
         child: customBox(title, image),
       ),
