@@ -23,7 +23,7 @@ class ServiceContainer extends StatelessWidget {
       child: Container(
         height: 110,
         decoration: BoxDecoration(
-          color: service.color,
+          color: Colors.grey.shade100,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: const Color.fromARGB(255, 189, 189, 189)),
         ),

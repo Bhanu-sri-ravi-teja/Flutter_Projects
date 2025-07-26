@@ -53,7 +53,7 @@ class _WeatherCardState extends State<WeatherCard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.transparent,
       body: _forecast.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : PageView.builder(
