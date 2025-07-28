@@ -1,9 +1,8 @@
+import 'package:demo/screens/agri/screens/agriculture_info.dart';
 import 'package:demo/screens/services/agriculture.dart';
 import 'package:demo/screens/services/events.dart';
 import 'package:demo/screens/services/Health/health.dart';
 import 'package:flutter/material.dart';
-
-
 
 class ServiceModel {
   final String title;
@@ -20,7 +19,6 @@ class ServiceModel {
     required this.color,
     this.destination,
     this.isTall = false,
-    
   });
 }
 
@@ -31,13 +29,13 @@ final List<ServiceModel> services = [
     image: 'assets/Assets/doctor.png',
     isTall: true,
     destination: Health(),
-    color: const Color.fromARGB(255, 132, 178, 198) ,
+    color: const Color.fromARGB(255, 132, 178, 198),
   ),
   ServiceModel(
     title: 'Agriculture Info',
     subtitle: 'Personal, Gold and More',
     image: 'https://cdn-icons-png.freepik.com/512/3227/3227831.png',
-    destination: Agriculture(),
+    destination: AgricultureInfoScreen(),
     color: const Color.fromARGB(255, 157, 198, 132),
   ),
   ServiceModel(
@@ -46,13 +44,13 @@ final List<ServiceModel> services = [
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
     destination: Events(),
     color: const Color.fromARGB(255, 178, 132, 198),
-    isTall: true
+    isTall: true,
   ),
   ServiceModel(
     title: 'Alerts',
     subtitle: 'Save Daily, Gold SIP',
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
     destination: AlertDialog(),
-    color: const Color.fromARGB(255, 132, 198, 179), 
+    color: const Color.fromARGB(255, 132, 198, 179),
   ),
 ];

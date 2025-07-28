@@ -117,7 +117,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   sliver: SliverToBoxAdapter(
                     child: Text(
-                      'Serives',
+                      'Services',
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
