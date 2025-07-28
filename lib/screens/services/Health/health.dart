@@ -88,19 +88,22 @@ class _HealthState extends State<Health> {
             spacing: 10,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     spacing: 10,
                     children: [
-                      Text(
-                        ' Health Tips',
-                        style: GoogleFonts.poppins(
-                          textStyle: TextStyle(
-                            fontSize: 32,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Text(
+                          ' Health Tips',
+                          style: GoogleFonts.poppins(
+                            textStyle: TextStyle(
+                              fontSize: 32,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
@@ -200,7 +203,12 @@ class _HealthState extends State<Health> {
                   ),
                   CircleAvatar(
                     minRadius: 20,
-                    child: Image.asset('assets/images/doc.png', height: 200),
+                    child: Image.asset(
+                      'assets/images/doc.png',
+                      height: 200,
+                      width: 180,
+                      fit: BoxFit.fitHeight,
+                    ),
                   ),
                 ],
               ),
