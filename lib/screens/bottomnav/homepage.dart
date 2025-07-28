@@ -33,7 +33,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    
     final cat = [
       {'icon': Icons.calculate_outlined, 'label': 'Intrest'},
       {'icon': Icons.menu_book_outlined, 'label': 'Contrect'},
@@ -99,7 +98,7 @@ class _HomePageState extends State<HomePage> {
                             height: 340,
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              color: Colors.transparent ,
+                              color: Colors.transparent,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: WeatherCard(),

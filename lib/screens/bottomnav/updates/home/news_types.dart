@@ -26,7 +26,7 @@ class NewsTypes extends StatelessWidget {
         height: 220,
         width: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.grey.shade200,
+          color: Colors.grey.shade300,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -96,7 +96,7 @@ class NewsTypes extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black54,
+                              color: Colors.black87,
                             ),
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
