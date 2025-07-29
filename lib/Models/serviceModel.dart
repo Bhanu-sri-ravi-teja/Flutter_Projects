@@ -1,5 +1,4 @@
 import 'package:demo/screens/agri/screens/agriculture_info.dart';
-import 'package:demo/screens/services/agriculture.dart';
 import 'package:demo/screens/services/events.dart';
 import 'package:demo/screens/services/Health/health.dart';
 import 'package:flutter/material.dart';

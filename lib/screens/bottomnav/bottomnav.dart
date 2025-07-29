@@ -1,5 +1,4 @@
 import 'package:demo/screens/bottomnav/community.dart';
-import 'package:demo/screens/bottomnav/home.dart';
 import 'package:demo/screens/bottomnav/homepage.dart';
 import 'package:demo/screens/bottomnav/more.dart';
 import 'package:demo/screens/bottomnav/updates/home/update_home.dart';
