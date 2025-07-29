@@ -27,25 +27,22 @@ class Score extends StatelessWidget {
                 child: Stack(
                   children: [
                     Container(
-                      height: 500,
+                      height: 400,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: Colors.amber.withOpacity(0.6),
+                        color: const Color.fromARGB(255, 247, 224, 156),
                         borderRadius: BorderRadius.circular(36),
                       ),
                     ),
                     Positioned(
-                      top: 100,
-                      right: 0,
-                      child: Container(
+                      top: 0,
+                      right: 50,
+                      child: Image.asset(
+                        'assets/Walking.gif',
+                        fit: BoxFit.cover,
+                        gaplessPlayback: true,
                         height: 400,
-                        width: 200,
-                        decoration: BoxDecoration(
-                          color: Colors.black54,
-                          borderRadius: BorderRadius.only(
-                            bottomRight: Radius.circular(36),
-                          ),
-                        ),
+                        width: 100,
                       ),
                     ),
                     Positioned(
