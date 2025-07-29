@@ -1,4 +1,8 @@
 import 'package:demo/screens/services/Health/HealthScore/score.dart';
+import 'package:demo/screens/services/Health/disease_warn.dart';
+import 'package:demo/screens/services/Health/emergency_serv.dart';
+import 'package:demo/screens/services/Health/reports.dart';
+import 'package:demo/screens/services/Health/schemes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:demo/screens/services/Health/nearHospitals.dart';
@@ -21,7 +25,7 @@ class _HealthState extends State<Health> {
     {
       "name": 'Symptom Checker',
       "icon": 'assets/images/symptom.png',
-      'color': Color.fromARGB(255, 134, 242, 248),
+      'color': Color.fromARGB(255, 155, 237, 241),
       'onTap': null,
     },
     {
@@ -31,9 +35,9 @@ class _HealthState extends State<Health> {
       'onTap': null,
     },
     {
-      "name": 'Nearby Clinics',
+      "name": 'Nearby Hospitals',
       "icon": 'assets/images/clinic.png',
-      'color': Color.fromARGB(255, 0, 255, 195),
+      'color': Color.fromARGB(255, 231, 241, 184),
       'onTap': () => {}, // we'll assign the real function in the widget build
     },
   ];
@@ -65,11 +69,12 @@ class _HealthState extends State<Health> {
               onPressed: () {},
               icon: Icon(
                 Icons.notifications_outlined,
+                size: 32,
                 color: const Color.fromARGB(255, 255, 255, 255),
               ),
             ),
 
-            SizedBox(width: 30),
+            SizedBox(width: 20),
           ],
           // automaticallyImplyLeading: false,
           title: Text(
@@ -88,7 +93,7 @@ class _HealthState extends State<Health> {
             spacing: 10,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -173,7 +178,7 @@ class _HealthState extends State<Health> {
                         style: OutlinedButton.styleFrom(
                           // backgroundColor: Color.fromARGB(255, 239, 71, 37),
                           side: BorderSide(
-                            color: Color.fromARGB(255, 245, 255, 138),
+                            color: Color.fromARGB(255, 239, 250, 87),
                           ),
 
                           minimumSize: Size(70, 30),
@@ -201,14 +206,11 @@ class _HealthState extends State<Health> {
                       ),
                     ],
                   ),
-                  CircleAvatar(
-                    minRadius: 20,
-                    child: Image.asset(
-                      'assets/images/doc.png',
-                      height: 200,
-                      width: 180,
-                      fit: BoxFit.fitHeight,
-                    ),
+                  Image.asset(
+                    'assets/images/doc1.png',
+                    height: 240,
+                    width: 180,
+                    fit: BoxFit.cover,
                   ),
                 ],
               ),
@@ -226,15 +228,15 @@ class _HealthState extends State<Health> {
 
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      mainAxisSpacing: 15,
-                      crossAxisSpacing: 15,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
                       mainAxisExtent: 110,
                     ),
                     itemBuilder: (context, index) {
                       final Map tile = tiles[index];
                       return InkWell(
                         onTap: () {
-                          if (tile["name"] == "Nearby Clinics") {
+                          if (tile["name"] == "Nearby Hospitals") {
                             NearbyHospitalsHelper.openNearbyHospitals();
                           }
                           if (tile["name"] == "Health Score") {
@@ -259,8 +261,20 @@ class _HealthState extends State<Health> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: Image.asset(
                                   tile["icon"],
-                                  height: 70,
-                                  width: 50,
+                                  height:
+                                      tile["icon"] ==
+                                                  "assets/images/symptom.png" ||
+                                              tile["icon"] ==
+                                                  "assets/images/healthscore.png"
+                                          ? 50
+                                          : 40,
+                                  width:
+                                      tile["icon"] ==
+                                                  "assets/images/healthscore.png" ||
+                                              tile["icon"] ==
+                                                  "assets/images/symptom.png"
+                                          ? 50
+                                          : 40,
                                 ),
                               ),
                               Expanded(
@@ -269,7 +283,7 @@ class _HealthState extends State<Health> {
                                   style: GoogleFonts.poppins(
                                     textStyle: const TextStyle(
                                       fontSize: 14,
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ),
@@ -284,7 +298,7 @@ class _HealthState extends State<Health> {
               ),
 
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Container(
                   height: 60,
                   width: 400,
@@ -295,7 +309,13 @@ class _HealthState extends State<Health> {
                   child: Row(
                     children: [
                       SizedBox(width: 10),
-                      Image.asset('assets/images/announce.png', scale: 10),
+                      Image.asset(
+                        'assets/images/announce.png',
+                        scale: 10,
+                        height: 40,
+                        width: 40,
+                        fit: BoxFit.cover,
+                      ),
                       Text(
                         '      Disease Outbreak Warnings',
                         style: GoogleFonts.poppins(
@@ -305,21 +325,32 @@ class _HealthState extends State<Health> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 50),
-                      CircleAvatar(
-                        radius: 13,
-                        child: Icon(Icons.chevron_right),
+                      Spacer(),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => DiseaseWarn(),
+                            ),
+                          );
+                        },
+                        child: CircleAvatar(
+                          radius: 16,
+                          child: Icon(Icons.chevron_right),
+                        ),
                       ),
+                      SizedBox(width: 15),
                     ],
                   ),
                 ),
               ),
 
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Container(
                   height: 60,
-                  width: 400,
+                  width: double.infinity,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.white,
@@ -327,7 +358,13 @@ class _HealthState extends State<Health> {
                   child: Row(
                     children: [
                       SizedBox(width: 10),
-                      Image.asset('assets/images/scheme.png', scale: 10),
+                      Image.asset(
+                        'assets/images/scheme.png',
+                        scale: 10,
+                        height: 40,
+                        width: 40,
+                        fit: BoxFit.cover,
+                      ),
                       Text(
                         '      Health Schemes & Benifits   ',
                         style: GoogleFonts.poppins(
@@ -337,53 +374,30 @@ class _HealthState extends State<Health> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 50),
-                      CircleAvatar(
-                        radius: 13,
-                        child: Icon(Icons.chevron_right),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Container(
-                  height: 60,
-                  width: 400,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.white,
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 10),
-                      Image.asset('assets/images/docconnect.png', scale: 10),
-                      Text(
-                        '      Connect to a Doctor             ',
-                        style: GoogleFonts.poppins(
-                          textStyle: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
+                      Spacer(),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Schemes()),
+                          );
+                        },
+                        child: CircleAvatar(
+                          radius: 16,
+                          child: Icon(Icons.chevron_right),
                         ),
                       ),
-                      SizedBox(width: 50),
-                      CircleAvatar(
-                        radius: 13,
-                        child: Icon(Icons.chevron_right),
-                      ),
+                      SizedBox(width: 15),
                     ],
                   ),
                 ),
               ),
 
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Container(
                   height: 60,
-                  width: 400,
+                  width: double.infinity,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
                     color: Colors.white,
@@ -391,7 +405,13 @@ class _HealthState extends State<Health> {
                   child: Row(
                     children: [
                       SizedBox(width: 10),
-                      Image.asset('assets/images/emergency.png', scale: 10),
+                      Image.asset(
+                        'assets/images/emergency.png',
+                        scale: 10,
+                        height: 40,
+                        width: 40,
+                        fit: BoxFit.cover,
+                      ),
                       Text(
                         '      Emergency Services             ',
                         style: GoogleFonts.poppins(
@@ -401,50 +421,29 @@ class _HealthState extends State<Health> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 50),
-                      CircleAvatar(
-                        radius: 13,
-                        child: Icon(Icons.chevron_right),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Container(
-                  height: 60,
-                  width: 400,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: Colors.white,
-                  ),
-                  child: Row(
-                    children: [
-                      SizedBox(width: 10),
-                      Image.asset('assets/images/awareness.png', scale: 10),
-                      Text(
-                        '    Awareness Videos & Articles ',
-                        style: GoogleFonts.poppins(
-                          textStyle: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
+                      Spacer(),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => EmergencyServ(),
+                            ),
+                          );
+                        },
+                        child: CircleAvatar(
+                          radius: 16,
+                          child: Icon(Icons.chevron_right),
                         ),
                       ),
-                      SizedBox(width: 50),
-                      CircleAvatar(
-                        radius: 13,
-                        child: Icon(Icons.chevron_right),
-                      ),
+                      SizedBox(width: 15),
                     ],
                   ),
                 ),
               ),
 
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Container(
                   height: 60,
                   width: 400,
@@ -455,7 +454,13 @@ class _HealthState extends State<Health> {
                   child: Row(
                     children: [
                       SizedBox(width: 10),
-                      Image.asset('assets/images/feedback.png', scale: 10),
+                      Image.asset(
+                        'assets/images/feedback.png',
+                        scale: 10,
+                        height: 40,
+                        width: 40,
+                        fit: BoxFit.cover,
+                      ),
                       Text(
                         '      Feedback & Reports              ',
                         style: GoogleFonts.poppins(
@@ -465,15 +470,25 @@ class _HealthState extends State<Health> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 50),
-                      CircleAvatar(
-                        radius: 13,
-                        child: Icon(Icons.chevron_right),
+                      Spacer(),
+                      InkWell(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Reports()),
+                          );
+                        },
+                        child: CircleAvatar(
+                          radius: 16,
+                          child: Icon(Icons.chevron_right),
+                        ),
                       ),
+                      SizedBox(width: 15),
                     ],
                   ),
                 ),
               ),
+              SizedBox(height: 20),
             ],
           ),
         ),
