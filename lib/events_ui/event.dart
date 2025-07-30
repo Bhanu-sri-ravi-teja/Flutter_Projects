@@ -1,18 +1,20 @@
-import 'package:demo/events_ui/admin.dart';
-import 'package:demo/events_ui/committee.dart';
-import 'package:demo/events_ui/village_dashboard.dart';
 import 'package:flutter/material.dart';
-
+import 'package:demo/events_ui/admin_folder/admin.dart';
+import 'package:demo/events_ui/committee/committee.dart';
+import 'package:demo/events_ui/villager/village_dashboard.dart';
 
 
 class HomeScreenPage extends StatelessWidget {
+  const HomeScreenPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blue[50],
-      appBar: AppBar(title: Text('Event Management App')),
-      body: Padding(
-        padding: const EdgeInsets.all(20.0),
+      appBar: AppBar(title: Text('Event Management')),
+      body: SingleChildScrollView(
+      child:Padding(
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -22,38 +24,75 @@ class HomeScreenPage extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 30),
-            _roleTile(context, 'Villager', Icons.people, Colors.green, VillagerDashboard()),
-            SizedBox(height: 20),
-            _roleTile(context, 'Committee', Icons.groups, Colors.orange, CommitteeDashboard()),
-            SizedBox(height: 20),
-            _roleTile(context, 'Admin', Icons.admin_panel_settings, Colors.red, AdminDashboard()),
+            _roleCard(
+              context,
+              title: 'Villager',
+              color: Colors.green[100]!,
+              icon: Icons.groups,
+              iconColor: Colors.green,
+              screen: VillagerDashboard(),
+            ),
+            SizedBox(height: 16),
+            _roleCard(
+              context,
+              title: 'Committee',
+              color: Colors.orange[100]!,
+              icon: Icons.groups_2,
+              iconColor: Colors.orange,
+              screen: CommitteeDashboard(),
+            ),
+            SizedBox(height: 16),
+            _roleCard(
+              context,
+              title: 'Admin',
+              color: Colors.red[100]!,
+              icon: Icons.admin_panel_settings,
+              iconColor: Colors.red,
+              screen: AdminDashboard(),
+            ),
           ],
         ),
+      ),
       ),
     );
   }
 
-  Widget _roleTile(BuildContext context, String title, IconData icon, Color color, Widget screen) {
+  Widget _roleCard(
+    BuildContext context, {
+    required String title,
+    required Color color,
+    required IconData icon,
+    required Color iconColor,
+    required Widget screen,
+  }) {
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => screen),
+        MaterialPageRoute(builder: (_) => screen),
       ),
       child: Card(
-        elevation: 4,
+        elevation: 3,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: 20),
+          padding: EdgeInsets.all(20),
           decoration: BoxDecoration(
+            color: color,
             borderRadius: BorderRadius.circular(15),
-            color: color.withOpacity(0.1),
           ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 30, color: color),
-              SizedBox(width: 15),
-              Text(title, style: TextStyle(fontSize: 20, color: color)),
+              Icon(icon, color: iconColor, size: 28),
+              SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black87,
+                  ),
+                ),
+              ),
             ],
           ),
         ),

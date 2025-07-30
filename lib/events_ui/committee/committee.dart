@@ -1,6 +1,12 @@
+import 'package:demo/events_ui/committee/manage_donors.dart';
+import 'package:demo/events_ui/committee/schedule_event.dart';
+import 'package:demo/events_ui/committee/view_contributions.dart';
+import 'package:demo/events_ui/committee/fund_usage.dart';
 import 'package:flutter/material.dart';
 
 class CommitteeDashboard extends StatelessWidget {
+  const CommitteeDashboard({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -15,23 +21,48 @@ class CommitteeDashboard extends StatelessWidget {
               title: 'View Contributions',
               icon: Icons.history,
               color: Colors.orange,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ViewContributionsScreen()),
+                );
+              },
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 40),
             _dashboardCard(
               context,
               title: 'Update Fund Usage',
               icon: Icons.edit,
               color: Colors.teal,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => FundUsageScreen()),
+                );
+              },
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 40),
             _dashboardCard(
               context,
               title: 'Manage Donors',
               icon: Icons.people,
               color: Colors.brown,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ManageDonors()),
+                );
+              },
+            ),
+            SizedBox(height: 40),
+            _dashboardCard(
+              context,
+              title: 'Schedule the Event',
+              icon: Icons.schedule,
+              color: Colors.pink,
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const ScheduleEventPage()));
+              },
             ),
           ],
         ),
@@ -53,7 +84,7 @@ class CommitteeDashboard extends StatelessWidget {
           height: 100,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
-            color: color.withOpacity(0.1),
+            color: color.withAlpha(26),
           ),
           child: Row(
             children: [

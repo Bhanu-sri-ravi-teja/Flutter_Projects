@@ -1,6 +1,12 @@
+import 'package:demo/events_ui/admin_folder/add_members.dart';
+import 'package:demo/events_ui/admin_folder/announce.dart';
+import 'package:demo/events_ui/admin_folder/export_reports.dart';
+import 'package:demo/events_ui/admin_folder/view_all_activity.dart';
 import 'package:flutter/material.dart';
 
 class AdminDashboard extends StatelessWidget {
+  const AdminDashboard({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -12,10 +18,22 @@ class AdminDashboard extends StatelessWidget {
           children: [
             _dashboardCard(
               context,
+              title: 'Announce the Event',
+              icon: Icons.announcement,
+              color: Colors.yellow,
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const AnnounceEventPage()));
+              },
+            ),
+            SizedBox(height:20),
+            _dashboardCard(
+              context,
               title: 'Add Committee Members',
               icon: Icons.person_add,
               color: Colors.red,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(context,MaterialPageRoute(builder: (context)=>const AddMembersScreen()));
+              },
             ),
             SizedBox(height: 20),
             _dashboardCard(
@@ -23,7 +41,9 @@ class AdminDashboard extends StatelessWidget {
               title: 'Export Reports',
               icon: Icons.picture_as_pdf,
               color: Colors.indigo,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const ExportReportsScreen()));
+              },
             ),
             SizedBox(height: 20),
             _dashboardCard(
@@ -31,7 +51,9 @@ class AdminDashboard extends StatelessWidget {
               title: 'View All Activity',
               icon: Icons.analytics,
               color: Colors.purple,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context) => const ViewAllActivityScreen()));
+              },
             ),
           ],
         ),
@@ -53,7 +75,7 @@ class AdminDashboard extends StatelessWidget {
           height: 100,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(15),
-            color: color.withOpacity(0.1),
+            color: color.withAlpha(26),
           ),
           child: Row(
             children: [
