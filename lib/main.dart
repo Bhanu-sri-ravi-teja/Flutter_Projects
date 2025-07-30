@@ -1,28 +1,29 @@
 import 'package:demo/logins/login_mediator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+// ignore: depend_on_referenced_packages
 import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
 
-void main() async{
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (kIsWeb){
-    await Firebase.initializeApp(options: FirebaseOptions(apiKey: "AIzaSyCsKrLih-1oXlyPv9asDKoTW_wI4I6eXz0",
-     authDomain: "fir-46e95.firebaseapp.com",
-     projectId: "fir-46e95",
-     storageBucket: "fir-46e95.firebasestorage.app",
-     messagingSenderId: "445664570447",
-     appId: "1:445664570447:web:04c32d78b844726a400e3a",
-     measurementId: "G-KQJGTKQPMP"));
-     runApp(DevicePreview(builder: (context) => MyApp()));
-
-  }else{
+  if (kIsWeb) {
+    await Firebase.initializeApp(
+      options: FirebaseOptions(
+        apiKey: "AIzaSyCsKrLih-1oXlyPv9asDKoTW_wI4I6eXz0",
+        authDomain: "fir-46e95.firebaseapp.com",
+        projectId: "fir-46e95",
+        storageBucket: "fir-46e95.firebasestorage.app",
+        messagingSenderId: "445664570447",
+        appId: "1:445664570447:web:04c32d78b844726a400e3a",
+        measurementId: "G-KQJGTKQPMP",
+      ),
+    );
+    runApp(DevicePreview(builder: (context) => MyApp()));
+  } else {
     await Firebase.initializeApp();
     runApp(MyApp());
   }
-
-  
-  
 }
 
 class MyApp extends StatelessWidget {
@@ -32,5 +33,4 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(home: MainPage(), debugShowCheckedModeBanner: false);
   }
-} 
-  
+}
