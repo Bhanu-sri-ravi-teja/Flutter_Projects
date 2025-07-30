@@ -20,9 +20,6 @@ void main() async{
     await Firebase.initializeApp();
     runApp(MyApp());
   }
-
-  
-  
 }
 
 class MyApp extends StatelessWidget {
@@ -30,7 +27,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MainPage(), debugShowCheckedModeBanner: false);
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => ContributionData()),
+        ChangeNotifierProvider(create: (context) => ExpenditureData()),
+        ChangeNotifierProvider(create: (context) => DonorData()),
+        ChangeNotifierProvider(create: (context) => CommitteeMemberData()),
+      ],
+      child: MaterialApp(home:HomeScreen(), debugShowCheckedModeBanner: false),
+    );
   }
-} 
-  
+}

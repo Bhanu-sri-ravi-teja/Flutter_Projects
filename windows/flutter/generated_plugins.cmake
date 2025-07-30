@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  share_plus
   firebase_auth
   firebase_core
   geolocator_windows
