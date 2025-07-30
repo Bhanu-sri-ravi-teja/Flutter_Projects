@@ -1,0 +1,65 @@
+import 'package:demo/screens/agri/screens/fertilizer_fulldetails_screen.dart';
+import 'package:flutter/material.dart';
+import '../data/fertilizer_data.dart';
+
+class FertilizerRecomendation extends StatefulWidget {
+  const FertilizerRecomendation({super.key});
+
+  @override
+  State<FertilizerRecomendation> createState() =>
+      _FertilizerRecomendationState();
+}
+
+class _FertilizerRecomendationState extends State<FertilizerRecomendation> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(backgroundColor: Colors.green.shade700),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: ListView.builder(
+          itemCount: fertilizerDetails.length,
+          itemBuilder: (context, index) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (context) => FertilizerFullDetails(
+                            details: fertilizerDetails[index],
+                          ),
+                    ),
+                  );
+                },
+                child: Container(
+                  height: 100,
+
+                  decoration: BoxDecoration(
+                    color: Colors.green.shade50,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: ListTile(
+                      leading: ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child: Image.asset(
+                          fertilizerDetails[index]['image'],
+                          height: double.infinity,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      title: Text(fertilizerDetails[index]['name']),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
