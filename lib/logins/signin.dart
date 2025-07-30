@@ -2,7 +2,6 @@
 import 'package:demo/logins/signup.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 class Signin extends StatefulWidget {
   const Signin({super.key});
@@ -280,7 +279,7 @@ class _SigninState extends State<Signin> {
                                 const Text(
                                   "Don't have an account?",
                                   style: TextStyle(color: Colors.white, fontSize: 20),
-                                ),
+                                ),SizedBox(height: 15,),
                                 TextButton(
                                   onPressed: () {
                                     Navigator.push(
@@ -288,10 +287,11 @@ class _SigninState extends State<Signin> {
                                       MaterialPageRoute(builder: (context) => Signup()),
                                     );
                                   },
+                                  
                                   child: const Text(
                                     "Sign Up",
                                     style: TextStyle(
-                                      color: Colors.white,
+                                      color: Colors.blue,
                                       fontSize: 28,
                                       fontWeight: FontWeight.w900,
                                     ),

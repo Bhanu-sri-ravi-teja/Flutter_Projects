@@ -2,7 +2,6 @@ import 'package:demo/screens/bottomnav/updates/home/update_home.dart';
 import 'package:demo/screens/weather/weather.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import 'package:demo/screens/services/agriculture.dart';

@@ -1,15 +1,14 @@
 import 'package:demo/screens/services/Health/health.dart';
 import 'package:demo/screens/weather/weather.dart';
 import 'package:demo/widgets/containers.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'dart:core';
 
 import 'package:demo/screens/services/agriculture.dart';
-
 import 'package:demo/screens/services/events.dart';
-
 import 'package:demo/Models/serviceModel.dart';
 
 class HomePage extends StatefulWidget {
@@ -21,6 +20,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int activeindex = 0;
+  final user = FirebaseAuth.instance.currentUser;
   final List<String> imageUrls = [
     'assets/Assets/slider1.png',
     'assets/Assets/slider2.png',
@@ -75,7 +75,7 @@ class _HomePageState extends State<HomePage> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Welcome Bhanu Sri Ravi Teja',
+                                'Welcome ${user.toString().split('email: ').last.split(',').first}',
                                 style: TextStyle(
                                   fontSize: 18,
                                   color: Colors.black,
@@ -88,6 +88,21 @@ class _HomePageState extends State<HomePage> {
                                   color: Colors.black,
                                 ),
                               ),
+                              SizedBox(height: 10,),
+                              InkWell(
+                                onTap: () =>{
+                                  FirebaseAuth.instance.signOut()
+                                },
+                                child: Container(
+                                  height: 40,
+                                  width: 80,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: Colors.blue
+                                  ),
+                                  child: Center(child: Text('LogOut',style: TextStyle(color: Colors.white),)),
+                                ),
+                              )
                             ],
                           ),
                         ),
@@ -261,10 +276,10 @@ class _HomePageState extends State<HomePage> {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
-                        color: const Color.fromARGB(255, 138, 154, 189),
+                        color: const Color.fromARGB(255, 220, 227, 230),
                         border: Border.all(
                           width: 1,
-                          color: Colors.grey.shade400,
+                          color: Colors.grey,
                         ),
                       ),
                       child: Padding(
