@@ -3,15 +3,12 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-<<<<<<< HEAD
   file_selector_windows
-=======
-  share_plus
->>>>>>> 45ccf4d3e5378c9489434f898ce17de6713c13fe
   firebase_auth
   firebase_core
   geolocator_windows
   permission_handler_windows
+  share_plus
   url_launcher_windows
 )
 

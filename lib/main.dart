@@ -1,9 +1,14 @@
+import 'package:demo/events_ui/committee_member_data.dart';
+import 'package:demo/events_ui/contribution_data.dart';
+import 'package:demo/events_ui/donor_data.dart';
+import 'package:demo/events_ui/expenditure_data.dart';
 import 'package:demo/logins/login_mediator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 // ignore: depend_on_referenced_packages
 import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +43,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => DonorData()),
         ChangeNotifierProvider(create: (context) => CommitteeMemberData()),
       ],
-      child: MaterialApp(home:HomeScreen(), debugShowCheckedModeBanner: false),
+      child: MaterialApp(home: MainPage(), debugShowCheckedModeBanner: false),
     );
   }
 }
