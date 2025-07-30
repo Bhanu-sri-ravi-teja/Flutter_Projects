@@ -9,15 +9,15 @@ class ServiceModel {
   final String image;
   final Widget? destination;
   final bool isTall;
-  final Color color;
+  final IconData icon;
 
   ServiceModel({
     required this.title,
     required this.subtitle,
     required this.image,
-    required this.color,
     this.destination,
     this.isTall = false,
+    required this.icon
   });
 }
 
@@ -28,28 +28,28 @@ final List<ServiceModel> services = [
     image: 'assets/Assets/doctor.png',
     isTall: true,
     destination: Health(),
-    color: const Color.fromARGB(255, 132, 178, 198),
+    icon: Icons.health_and_safety_outlined
   ),
   ServiceModel(
     title: 'Agriculture Info',
     subtitle: 'Personal, Gold and More',
     image: 'https://cdn-icons-png.freepik.com/512/3227/3227831.png',
     destination: AgricultureInfoScreen(),
-    color: const Color.fromARGB(255, 157, 198, 132),
+    icon: Icons.agriculture_outlined
   ),
   ServiceModel(
     title: 'Events',
     subtitle: 'Save Daily, Gold SIP',
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
     destination: Events(),
-    color: const Color.fromARGB(255, 178, 132, 198),
     isTall: true,
+    icon: Icons.event_available_outlined
   ),
   ServiceModel(
     title: 'Alerts',
     subtitle: 'Save Daily, Gold SIP',
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
     destination: AlertDialog(),
-    color: const Color.fromARGB(255, 132, 198, 179),
+    icon: Icons.notifications_active_outlined
   ),
 ];

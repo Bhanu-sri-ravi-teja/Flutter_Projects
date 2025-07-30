@@ -4,10 +4,7 @@ import 'package:flutter/material.dart';
 class ServiceContainer extends StatelessWidget {
   final ServiceModel service;
 
-  const ServiceContainer({
-    required this.service,
-    super.key,
-  });
+  const ServiceContainer({required this.service, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,41 +20,39 @@ class ServiceContainer extends StatelessWidget {
       child: Container(
         height: 110,
         decoration: BoxDecoration(
-          color: Colors.grey.shade100,
+          color: const Color.fromARGB(255, 220, 227, 230),
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color.fromARGB(255, 189, 189, 189)),
+          border: Border.all(color: Colors.grey.shade600),
         ),
-        child: Stack(
-          children: [
-            Visibility(
-              visible: false,
-              child: ClipRRect(
-              
-              borderRadius: BorderRadius.circular(12),
-              
-              child: Image(image: NetworkImage('assets/Assets/Container_Background.png'),fit: BoxFit.cover,width: 300,),),),
-            Visibility(
-              visible: false  ,
-              child: Positioned(
-              top: 5,
-              right: 5,
-              child: Image.network(service.image, height: 60),
-            ),),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(service.title,
-                      style:
-                          const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                  // Text(service.subtitle,
-                  //     style: const TextStyle(fontSize: 13, color: Colors.grey)),
-                ],
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                height: 50,
+                width: 50,
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.grey.shade100,
+                ),
+                child: Icon(service.icon, size: 30),
               ),
-            ),
-          ],
+              SizedBox(height: 5,),
+              Text(
+                service.title,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              // Text(service.subtitle,
+              //     style: const TextStyle(fontSize: 13, color: Colors.grey)),
+            ],
+          ),
         ),
       ),
     );

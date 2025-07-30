@@ -316,7 +316,7 @@ class _SignupState extends State<Signup> {
                                 child: Text(
                                   "Sign In",
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: Colors.blue,
                                     fontSize: 28,
                                     fontWeight: FontWeight.w900,
                                   ),
