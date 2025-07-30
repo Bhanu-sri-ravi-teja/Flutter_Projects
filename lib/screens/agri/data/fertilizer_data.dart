@@ -1,6 +1,6 @@
 List<Map<String, dynamic>> fertilizerDetails = [
   {
-    "image": "assets/images/cotton.jpg",
+    "image": "assets/plants/cotton.jpg",
     "name": "Cotton",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, Magnesium Sulphate, Boron, and FYM (Farmyard Manure)",
@@ -10,7 +10,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 100 kg (split into 2 doses)\n• DAP: 60 kg\n• MOP: 45 kg (25 kg basal + 20 kg later)\n• Zinc Sulphate: 10 kg\n• Magnesium Sulphate: 5 kg\n• Boron: 1% solution (2 sprays)\n• FYM: 5–6 tons",
   },
   {
-    "image": "assets/soyabean.jpg",
+"image": "assets/plants/soya.jpg",
     "name": "Soybean",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), SSP (Single Super Phosphate), MOP (Muriate of Potash), Gypsum, Rhizobium culture, and FYM (Farmyard Manure)",
@@ -20,7 +20,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 35 kg (if needed, in split doses)\n• DAP: 25 kg (or SSP: 60 kg)\n• MOP: 20 kg\n• Gypsum: 100 kg\n• FYM: 4–5 tons\n• Rhizobium culture: 250 g per 10 kg seed",
   },
   {
-    "image": "assets/rice.jpg",
+"image": "assets/plants/rice.jpg",
     "name": "Rice",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, Boron, Magnesium Sulphate, and FYM (Farmyard Manure)",
@@ -30,7 +30,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 70 kg (split into 2 doses)\n• DAP: 50 kg\n• MOP: 20 kg\n• Zinc Sulphate: 10 kg\n• Boron: 5 kg (foliar spray)\n• Magnesium Sulphate: 5 kg (foliar spray)\n• FYM: 4–5 tons",
   },
   {
-    "image": "assets/sugarcane.jpg",
+"image": "assets/plants/sugarcane.jpg",
     "name": "Sugarcane",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, SSP (Single Super Phosphate), MOP (Muriate of Potash), Zinc Sulphate, Magnesium Sulphate, FYM (Farmyard Manure), and Biofertilizers (Azotobacter, PSB)",
@@ -40,7 +40,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 200 kg (split over 3 stages)\n• SSP: 100 kg\n• MOP: 80 kg (split into 2 doses)\n• Zinc Sulphate: 25 kg\n• Magnesium Sulphate: 10 kg\n• FYM: 8–10 tons\n• Biofertilizers: Azotobacter + PSB (500 g each per acre with compost)",
   },
   {
-    "image": "assets/sorghum.jpg",
+"image": "assets/plants/sorghum.jpg",
     "name": "Sorghum",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, FYM (Farmyard Manure), and Biofertilizers (Azospirillum, PSB)",
@@ -50,7 +50,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 90–100 kg (in 3 splits)\n• DAP: 40 kg\n• MOP: 20 kg\n• Zinc Sulphate: 10 kg\n• FYM: 4–5 tons\n• Biofertilizers: Azospirillum + PSB (500 g each per 10 kg seed)",
   },
   {
-    "image": "assets/millets.jpg",
+"image": "assets/plants/millets.jpg",
     "name": "Millets",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, FYM (Farmyard Manure), and Biofertilizers (Azospirillum, PSB)",
@@ -60,7 +60,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 75–85 kg (in 2 splits)\n• DAP: 40 kg\n• MOP: 20 kg\n• Zinc Sulphate: 10 kg\n• FYM: 3–4 tons\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/groundnut.jpg",
+"image": "assets/plants/groundnut.jpg",
     "name": "Groundnut",
     "fertilizerused":
         "✅ Fertilizers Used\nGypsum, SSP (Single Super Phosphate), MOP (Muriate of Potash), Urea (only if needed), Boron, Zinc Sulphate, FYM (Farmyard Manure), and Rhizobium culture",
@@ -70,7 +70,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• SSP: 100 kg\n• MOP: 20 kg\n• Gypsum: 200 kg (100 kg at 30 DAS + 100 kg at 50 DAS)\n• Urea: 20 kg (only if needed)\n• Boron: 1–2 kg or foliar spray (0.2%)\n• Zinc Sulphate: 10 kg (if deficient)\n• FYM: 4–5 tons\n• Rhizobium + PSB: 500 g each per 10 kg seed",
   },
   {
-    "image": "assets/bajra.jpg",
+"image": "assets/plants/bajra.jpg",
     "name": "Bajra",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, FYM (Farmyard Manure), and Biofertilizers (Azospirillum, PSB)",
@@ -80,7 +80,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 50–60 kg (split into 2 doses)\n• DAP: 40 kg\n• MOP: 20 kg\n• Zinc Sulphate: 10 kg\n• FYM: 3–4 tons\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/pumpkin.jpg",
+"image": "assets/plants/pumpkin.jpg",
     "name": "Pumpkin",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), FYM (Farmyard Manure), Boron, Zinc Sulphate, and Neem Cake",
@@ -90,7 +90,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 70 kg (in 2 splits)\n• DAP: 40 kg\n• MOP: 35 kg (25 kg basal + 10 kg later)\n• Zinc Sulphate: 10 kg or 0.5% foliar spray\n• Boron: 1–2 kg or 0.2% foliar spray\n• FYM: 8–10 tons\n• Neem Cake: 100 kg",
   },
   {
-    "image": "assets/muskmelon.jpg",
+"image": "assets/plants/muskmelon.jpg",
     "name": "Muskmelon",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), FYM (Farmyard Manure), Boron, Zinc Sulphate, and Biofertilizers (Azospirillum, PSB)",
@@ -100,7 +100,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 60 kg (split in 2 doses)\n• DAP: 40 kg\n• MOP: 30 kg (20 kg basal + 10 kg later)\n• Zinc Sulphate: 10 kg or 0.5% foliar spray\n• Boron: 1–2 kg or 0.2% foliar spray\n• FYM: 6–8 tons\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/watermelon.jpg",
+"image": "assets/plants/watermelon.jpg",
     "name": "Watermelon",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), FYM (Farmyard Manure), Zinc Sulphate, Boron, and Biofertilizers (Azospirillum, PSB)",
@@ -110,7 +110,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 60 kg (split doses)\n• DAP: 40 kg\n• MOP: 30 kg (20 kg basal + 10 kg later)\n• Zinc Sulphate: 10 kg or 0.5% foliar spray\n• Boron: 1–2 kg or 0.2% foliar spray\n• FYM: 8–10 tons\n• Neem Cake: 1000 kg\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/cucumber.jpg",
+"image": "assets/plants/cucumber.jpg",
     "name": "Cucumber",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), FYM (Farmyard Manure), Boron, Zinc Sulphate, and Biofertilizers (Azospirillum, PSB)",
@@ -120,7 +120,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 60–65 kg (split doses)\n• DAP: 40 kg\n• MOP: 35 kg (25 kg basal + 10 kg later)\n• Zinc Sulphate: 10 kg or 0.5% foliar spray\n• Boron: 1–2 kg or 0.2% foliar spray\n• FYM: 8–10 tons\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/sesame.jpg",
+"image": "assets/plants/sesame.jpg",
     "name": "Sesame",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, SSP (Single Super Phosphate), MOP (Muriate of Potash), FYM (Farmyard Manure), Zinc Sulphate, and Biofertilizers (Azospirillum, PSB)",
@@ -130,7 +130,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 40–45 kg (in 2 splits)\n• SSP: 40 kg\n• MOP: 20 kg\n• Zinc Sulphate: 5–10 kg or foliar spray (0.5%)\n• FYM: 5–6 tons\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/maize.jpg",
+"image": "assets/plants/maize.jpg",
     "name": "Maize",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, Boron, FYM (Farmyard Manure), and Biofertilizers (Azospirillum, PSB)",
@@ -140,7 +140,7 @@ List<Map<String, dynamic>> fertilizerDetails = [
         "⚖️ Quantity Per Acre\n\n• Urea: 100 kg (split in 2 equal doses)\n• DAP: 50 kg\n• MOP: 35 kg (25 kg basal + 10 kg later)\n• Zinc Sulphate: 10 kg or foliar spray (0.5%)\n• Boron: 1–2 kg or foliar spray (0.2%)\n• FYM: 8–10 tons\n• Biofertilizers: 500 g Azospirillum + 500 g PSB per 10 kg seed",
   },
   {
-    "image": "assets/wheat.jpg",
+"image": "assets/plants/wheat.jpg",
     "name": "Wheat",
     "fertilizerused":
         "✅ Fertilizers Used\nUrea, DAP (Diammonium Phosphate), MOP (Muriate of Potash), Zinc Sulphate, FYM (Farmyard Manure), and Biofertilizers (Azotobacter, PSB)",

@@ -27,31 +27,35 @@ class _FertilizerRecomendationState extends State<FertilizerRecomendation> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder:
-                          (context) => FertilizerFullDetails(
-                            details: fertilizerDetails[index],
-                          ),
+                      builder: (context) => FertilizerFullDetails(
+                        details: fertilizerDetails[index],
+                      ),
                     ),
                   );
                 },
                 child: Container(
                   height: 100,
-
                   decoration: BoxDecoration(
                     color: Colors.green.shade50,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Center(
                     child: ListTile(
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: Image.asset(
-                          fertilizerDetails[index]['image'],
-                          height: double.infinity,
-                          fit: BoxFit.cover,
+                      leading: SizedBox(
+                        height: 95, // set height
+                        width: 130, // set width
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(5),
+                          child: Image.asset(
+                            fertilizerDetails[index]['image'],
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
-                      title: Text(fertilizerDetails[index]['name']),
+                      title: Text(
+                        fertilizerDetails[index]['name'],
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      ),
                     ),
                   ),
                 ),

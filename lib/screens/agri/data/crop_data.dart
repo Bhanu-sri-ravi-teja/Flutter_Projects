@@ -1,6 +1,6 @@
 List<Map<String, dynamic>> cropDetails = [
   {
-    "image": "assets/cotton.jpg",
+    "image": "assets/plants/cotton.jpg",
     "name": "Cotton",
     "season": "Kharif",
     "soil": "Black Soil",
@@ -16,7 +16,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Use certified seeds for better yield. Ensure proper spacing between plants. Apply organic mulch to retain soil moisture.",
   },
   {
-    "image": "assets/soyabean.jpg",
+    "image": "assets/plants/soya.jpg",
     "name": "Soybean",
     "season": "Kharif",
     "soil": "Black Soil",
@@ -32,7 +32,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Treat seeds with fungicide before sowing. Apply balanced nutrients. Practice crop rotation to prevent soil depletion.",
   },
   {
-    "image": "assets/images/rice.jpg",
+    "image": "assets/plants/rice.jpg",
     "name": "Rice",
     "season": "Kharif",
     "soil": "Alluvial Soil",
@@ -48,7 +48,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Maintain water levels during early stages. Use pest-resistant varieties. Transplant seedlings at proper spacing.",
   },
   {
-    "image": "assets/images/sugarcane.jpg",
+    "image": "assets/plants/sugarcane.jpg",
     "name": "Sugarcane",
     "season": "Annual",
     "soil": "Alluvial Soil",
@@ -64,7 +64,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Use healthy setts for planting. Provide frequent irrigation. Control weeds during early growth stages.",
   },
   {
-    "image": "assets/images/banana.jpg",
+    "image": "assets/plants/banana.jpg",
     "name": "Banana",
     "season": "Year-round",
     "soil": "Alluvial Soil",
@@ -80,7 +80,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Mulch regularly to retain soil moisture. Support plants with bamboo stakes. Remove suckers to concentrate fruit growth.",
   },
   {
-    "image": "assets/images/sorghum.jpg",
+    "image": "assets/plants/sorghum.jpg",
     "name": "Sorghum (Jowar)",
     "season": "Kharif",
     "soil": "Red Soil",
@@ -96,7 +96,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Sow with adequate spacing. Use drought-resistant seeds. Harvest at full maturity for better grain quality.",
   },
   {
-    "image": "assets/images/millets.jpg",
+    "image": "assets/plants/millets.jpg",
     "name": "Millets",
     "season": "Kharif",
     "soil": "Red Soil",
@@ -112,7 +112,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Use organic inputs to improve soil health. Apply neem oil for pest control. Store grains in dry conditions.",
   },
   {
-    "image": "assets/images/groundnut.jpg",
+    "image": "assets/plants/groundnut.jpg",
     "name": "Groundnut",
     "season": "Kharif",
     "soil": "Red Soil",
@@ -128,8 +128,8 @@ List<Map<String, dynamic>> cropDetails = [
         "Ensure timely sowing. Avoid over-irrigation. Use pest traps and maintain soil calcium.",
   },
   {
-    "image": "assets/images/bajra.jpg",
-    "name": "Bajra (Pearl Millet)",
+    "image": "assets/plants/bajra.jpg",
+    "name": "Bajra ( Millet)",
     "season": "Kharif",
     "soil": "Sand Soil",
     "water": "Low",
@@ -144,7 +144,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Sow at proper depth for root anchoring. Use pest-resistant varieties. Rotate with legumes to improve soil fertility.",
   },
   {
-    "image": "assets/images/pumpkin.jpg",
+    "image": "assets/plants/pumpkin.jpg",
     "name": "Pumpkin",
     "season": "Zaid",
     "soil": "Sand Soil",
@@ -160,7 +160,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Ensure vine spacing of 1 meter. Use mulching to reduce weeds. Support developing fruits to avoid rot.",
   },
   {
-    "image": "assets/images/melon.jpg",
+    "image": "assets/plants/muskmelon.jpg",
     "name": "Muskmelon",
     "season": "Zaid",
     "soil": "Sand Soil",
@@ -176,7 +176,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Use raised beds for planting. Avoid water stagnation. Harvest when fruit emits strong aroma and slips from stem.",
   },
   {
-    "image": "assets/images/watermelon.jpg",
+    "image": "assets/plants/watermelon.jpg",
     "name": "Watermelon",
     "season": "Zaid",
     "soil": "Sand Soil",
@@ -192,7 +192,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Plant in wide rows. Drip irrigation ensures better fruit development. Cover fruits with straw to avoid sunscald.",
   },
   {
-    "image": "assets/images/cucumber.jpg",
+    "image": "assets/plants/cucumber.jpg",
     "name": "Cucumber",
     "season": "Zaid",
     "soil": "Sand Soil",
@@ -208,7 +208,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Provide vertical support. Water regularly during flowering. Use neem spray to control insect attacks.",
   },
   {
-    "image": "assets/images/sesame.jpg",
+    "image": "assets/plants/sesame.jpg",
     "name": "Sesame",
     "season": "Kharif",
     "soil": "Sand Soil",
@@ -224,7 +224,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Sow during moisture-rich season. Thin seedlings post-germination. Avoid waterlogging during flowering stage.",
   },
   {
-    "image": "assets/images/maize.jpg",
+    "image": "assets/plants/maize.jpg",
     "name": "Maize",
     "season": "Kharif",
     "soil": "Alluvial Soil",
@@ -240,7 +240,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Sow at proper depth. Apply fertilizer during knee-high stage. Monitor pest infestation regularly.",
   },
   {
-    "image": "assets/images/wheat.jpg",
+    "image": "assets/plants/wheat.jpg",
     "name": "Wheat",
     "season": "Rabi",
     "soil": "Alluvial Soil",
@@ -256,7 +256,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Ensure timely sowing. Provide irrigation at critical stages. Use resistant varieties to avoid rust diseases.",
   },
   {
-    "image": "assets/images/barley.jpg",
+    "image": "assets/plants/barley.jpg",
     "name": "Barley",
     "season": "Rabi",
     "soil": "Loamy Soil",
@@ -272,7 +272,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Use early-maturing varieties. Apply fertilizer before sowing. Avoid waterlogging during early growth.",
   },
   {
-    "image": "assets/images/lentil.jpg",
+    "image": "assets/plants/lentil.jpg",
     "name": "Lentil (Masoor)",
     "season": "Rabi",
     "soil": "Loamy Soil",
@@ -288,7 +288,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Avoid excessive irrigation. Use disease-resistant seeds. Rotate with cereals to reduce pest incidence.",
   },
   {
-    "image": "assets/images/chickpea.jpg",
+    "image": "assets/plants/chickpea.jpg",
     "name": "Chickpea (Gram)",
     "season": "Rabi",
     "soil": "Sandy Loam Soil",
@@ -304,7 +304,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Sow in late October. Avoid water stress during flowering. Use organic treatments for pod borer control.",
   },
   {
-    "image": "assets/images/mustard.jpg",
+    "image": "assets/plants/mustard.jpg",
     "name": "Mustard",
     "season": "Rabi",
     "soil": "Loamy Soil",
@@ -320,7 +320,7 @@ List<Map<String, dynamic>> cropDetails = [
         "Sow early to avoid aphid damage. Apply sulfur for oil content. Keep spacing for proper sunlight penetration.",
   },
   {
-    "image": "assets/images/pea.jpg",
+    "image": "assets/plants/peas.jpg",
     "name": "Pea (Matar)",
     "season": "Rabi",
     "soil": "Loamy Soil",
