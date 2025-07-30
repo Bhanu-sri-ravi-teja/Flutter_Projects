@@ -2,6 +2,7 @@ import 'package:demo/screens/services/Health/HealthScore/score.dart';
 import 'package:demo/screens/services/Health/disease_warn.dart';
 import 'package:demo/screens/services/Health/emergency_serv.dart';
 import 'package:demo/screens/services/Health/reports.dart';
+import 'package:demo/screens/services/Health/ai_clone.dart';
 import 'package:demo/screens/services/Health/schemes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -243,6 +244,12 @@ class _HealthState extends State<Health> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (_) => Score()),
+                            );
+                          }
+                          if (tile["name"] == "Symptom Checker") {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => AiChatScreen()),
                             );
                           }
                         },

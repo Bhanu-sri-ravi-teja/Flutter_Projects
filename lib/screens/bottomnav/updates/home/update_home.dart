@@ -10,15 +10,15 @@ class UpdateHome extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           "News Updates",
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.w600),
+          style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600),
         ),
-        centerTitle: true,
       ),
       body: SingleChildScrollView(
         child: Column(
           children: [
             NewsTypes(
               name: "MARKET",
+              icon: Icons.shopping_bag_rounded,
               color: Colors.green,
               title: "Tomato Price Rise in Local Market",
               sub:
@@ -28,7 +28,8 @@ class UpdateHome extends StatelessWidget {
             ),
             NewsTypes(
               name: "HEALTH",
-              color: Colors.red,
+              icon: Icons.monitor_heart_outlined,
+              color: Colors.blue,
               title: "Seasonal Flu Spreads in Nearby Village",
               sub:
                   "12 cases reported in nearby areas. Drink boiled water and wear masks in gatherings. Next health camp: July 29 at PHC.",
@@ -37,7 +38,8 @@ class UpdateHome extends StatelessWidget {
             ),
             NewsTypes(
               name: "PANCHAYAT",
-              color: Colors.blue,
+              icon: Icons.people_alt_outlined,
+              color: const Color.fromARGB(255, 243, 155, 60),
               title: "Panchayat Meeting on Water Issues",
               sub:
                   "Meeting today at 5 PM in Village School Hall. Topics: borewell repair, drainage cleaning. All villagers invited.",

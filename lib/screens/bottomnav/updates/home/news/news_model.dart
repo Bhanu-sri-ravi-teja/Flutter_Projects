@@ -4,7 +4,12 @@ class NewsModel extends StatefulWidget {
   final String title;
   final String subtitle;
   final String img;
-  const NewsModel({super.key, required this.title, required this.subtitle, required this.img});
+  const NewsModel({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.img,
+  });
 
   @override
   State<NewsModel> createState() => _NewsModelState();
@@ -22,7 +27,8 @@ class _NewsModelState extends State<NewsModel> {
         children: [
           Expanded(
             flex: 3,
-            child: Image.network(widget.img,
+            child: Image.network(
+              widget.img,
               fit: BoxFit.cover,
               width: double.infinity,
             ),
@@ -45,18 +51,13 @@ class _NewsModelState extends State<NewsModel> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    Text(
-                      widget.subtitle,
-                      style: TextStyle(fontSize: 20),
-                    ),
+                    Text(widget.subtitle, style: TextStyle(fontSize: 20)),
                     Spacer(),
-                    Divider(
-                      thickness: 2,
-                    ),
+                    Divider(thickness: 2),
                     Row(
                       spacing: 10,
                       children: [
-                        SizedBox(width: 20),
+                        SizedBox(width: 10),
                         IconButton(
                           onPressed: () {
                             setState(() {
@@ -64,7 +65,12 @@ class _NewsModelState extends State<NewsModel> {
                               isDisLike = false;
                             });
                           },
-                          icon: Icon(isLike?Icons.thumb_up_alt:Icons.thumb_up_alt_outlined, size: 30),
+                          icon: Icon(
+                            isLike
+                                ? Icons.thumb_up_alt
+                                : Icons.thumb_up_alt_outlined,
+                            size: 30,
+                          ),
                         ),
                         IconButton(
                           onPressed: () {
@@ -73,7 +79,12 @@ class _NewsModelState extends State<NewsModel> {
                               isLike = false;
                             });
                           },
-                          icon: Icon(isDisLike?Icons.thumb_down_alt:Icons.thumb_down_alt_outlined, size: 30),
+                          icon: Icon(
+                            isDisLike
+                                ? Icons.thumb_down_alt
+                                : Icons.thumb_down_alt_outlined,
+                            size: 30,
+                          ),
                         ),
                         IconButton(
                           onPressed: () {},
