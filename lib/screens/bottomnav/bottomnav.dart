@@ -77,7 +77,7 @@ class _BottomnavState extends State<Bottomnav> {
           TabItem(icon: Icon(Icons.newspaper_outlined, size: 29),title: 'Updates'),
           TabItem(icon: Icon(Icons.group, size: 29),title: 'Community',),
           TabItem(icon: Icon(Icons.person, size: 29),title: 'More',)
-        ])
+        ])  
       ),
       body: Center(child: pages[selectedindex]),
     );

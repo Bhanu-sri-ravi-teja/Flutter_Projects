@@ -1,5 +1,5 @@
 import 'package:demo/logins/signin.dart';
-import 'package:demo/screens/bottomnav/bottomnav.dart';
+import 'package:demo/screens/bottomnav/bottomNavv.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +13,7 @@ class MainPage extends StatelessWidget {
         stream: FirebaseAuth.instance.authStateChanges(),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
-            return Bottomnav();
+            return GoogleNav();
           } else {
             return Signin();
           }
