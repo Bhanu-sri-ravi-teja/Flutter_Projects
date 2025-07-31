@@ -91,8 +91,8 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddMemberDialog(committeeMemberProvider),
         backgroundColor: Colors.teal,
-        child: const Icon(Icons.add),
         tooltip: 'Add Member',
+        child: const Icon(Icons.add),
       ),
     );
   }
@@ -116,7 +116,7 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
             title: Text(member, style: const TextStyle(fontWeight: FontWeight.w500)),
             trailing: IconButton(
               icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
-              onPressed: () => _removeMember(provider, index),
+              onPressed: () => showLogoutDialog(context, provider, index),
               tooltip: 'Remove Member',
             ),
           ),
@@ -124,4 +124,33 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
       },
     );
   }
+
+void showLogoutDialog(BuildContext context, CommitteeMemberData provider, int index) {
+  showDialog(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text("Remove Member"),
+      content: const Text("Are you sure you want to remove the member?"),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text("Cancel"),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.blue,
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          ),
+          onPressed: () {
+            _removeMember(provider, index);
+            Navigator.pop(ctx);
+          },
+          child: const Text("Remove", style: TextStyle(color: Colors.white)),
+        ),
+      ],
+    ),
+  );
 }
+
+}
+///----
