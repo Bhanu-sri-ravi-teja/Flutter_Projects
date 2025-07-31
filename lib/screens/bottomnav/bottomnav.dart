@@ -70,13 +70,11 @@ class _BottomnavState extends State<Bottomnav> {
           top: -25,
 
           items: [
-<<<<<<< HEAD
           TabItem(icon: Icon(Icons.home_outlined, size: 29),title: 'Home' ),
           TabItem(icon: Icon(Icons.newspaper_outlined, size: 29),title: 'Updates'),
           TabItem(icon: Icon(Icons.group, size: 29),title: 'Community',),
-          TabItem(icon: Icon(Icons.person, size: 29),title: 'More',)
-        ])  
-=======
+          TabItem(icon: Icon(Icons.person, size: 29),title: 'More',),
+        
             TabItem(
               icon: Icon(
                 selectedindex == 0 ? Icons.home : Icons.home_outlined,
@@ -104,11 +102,8 @@ class _BottomnavState extends State<Bottomnav> {
                 size: 29,
               ),
               title: selectedindex == 3 ? 'More' : "",
-            ),
-          ],
         ),
->>>>>>> ee13322 (Weather)
-      ),
+      ]),),
       body: Center(child: pages[selectedindex]),
     );
   }

@@ -2,8 +2,7 @@ import 'package:demo/events_ui/committee_member_data.dart';
 import 'package:demo/events_ui/contribution_data.dart';
 import 'package:demo/events_ui/donor_data.dart';
 import 'package:demo/events_ui/expenditure_data.dart';
-import 'package:demo/logins/login_mediator.dart';
-import 'package:demo/screens/bottomnav/homepage.dart';
+import 'package:demo/screens/bottomnav/bottomNavv.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 // ignore: depend_on_referenced_packages
@@ -44,7 +43,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => DonorData()),
         ChangeNotifierProvider(create: (context) => CommitteeMemberData()),
       ],
-      child: MaterialApp(home: HomePage(), debugShowCheckedModeBanner: false),
+      child: MaterialApp(home: GoogleNav(), debugShowCheckedModeBanner: false),
     );
   }
 }

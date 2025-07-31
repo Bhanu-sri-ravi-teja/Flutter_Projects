@@ -14,50 +14,39 @@ class GoogleNav extends StatefulWidget {
 
 class _GoogleNavState extends State<GoogleNav> {
   final List pages = [HomePage(), UpdateHome(), Community(), Profile()];
-  int active_index = 0;
+  int activeIndex = 0;
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.only(left: 18,right: 18,top: 8,bottom: 16),
-        child: GNav(
-          padding: EdgeInsets.all(12),
-          tabBackgroundColor: Colors.green.shade200,
-          color: Colors.blueGrey,
-          backgroundColor: Colors.transparent,
-          gap: 8,
-          textStyle: TextStyle(color: Colors.green.shade900),
-          onTabChange: (val){
-            setState(() {
-              active_index = val;
-            });
-          },
-          
-          tabs: [
-            GButton(
-              icon: Icons.home_outlined, 
-              text: 'Home',
-              iconActiveColor: Colors.green.shade800,
-            ),
-            GButton(
-              icon: Icons.newspaper_outlined, 
-              text: 'Updates',
-              iconActiveColor: Colors.green.shade800,
-            ),
-            GButton(
-              icon: Icons.group_outlined, 
-              text: 'Community',
-              iconActiveColor: Colors.green.shade800,
-            ),
-            GButton(
-              icon: Icons.person_outline, 
-              text: 'Profile',
-              iconActiveColor: Colors.green.shade800,
-            )
-          ],
-        ),
+  @override
+Widget build(BuildContext context) {
+  return Scaffold(
+    backgroundColor: const Color.fromARGB(255, 243, 246, 244),
+    bottomNavigationBar: Container(
+      decoration: BoxDecoration(
+        color: Colors.transparent,
       ),
-      body: Center(child: pages[active_index]),
-    );
-  }
+      padding: const EdgeInsets.only(left: 18, right: 18, top: 8, bottom: 16),
+      child: GNav(  
+        backgroundColor: Colors.transparent,
+        color: Colors.blueGrey,
+        activeColor: Color.fromARGB(255, 17, 59, 24),
+        tabBackgroundColor: Colors.green.shade200,
+        gap: 8,
+        padding: const EdgeInsets.all(12),
+        textStyle: TextStyle(color: Color.fromARGB(255, 17, 59, 24)),
+        onTabChange: (val) {
+          setState(() {
+            activeIndex = val;
+          });
+        },
+        tabs: const [
+          GButton(icon: Icons.home_outlined, text: 'Home'),
+          GButton(icon: Icons.newspaper_outlined, text: 'Updates'),
+          GButton(icon: Icons.group_outlined, text: 'Community'),
+          GButton(icon: Icons.person_outline, text: 'Profile'),
+        ],
+      ),
+    ),
+    body: pages[activeIndex],
+  );
+}
 }

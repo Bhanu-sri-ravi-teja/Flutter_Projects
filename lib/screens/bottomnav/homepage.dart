@@ -133,119 +133,6 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
 
-              // SliverPadding(
-              //   padding: EdgeInsets.all(12),
-              //   sliver: SliverToBoxAdapter(
-              //     child: Center(
-              //       child: Column(
-              //         mainAxisAlignment: MainAxisAlignment.center,
-              //         children: [
-              //           CarouselSlider.builder(
-              //             itemCount: imageUrls.length,
-              //             itemBuilder: (context, index, realindex) {
-              //               final img = imageUrls[index];
-              //               return Container(
-              //                 width: double.infinity,
-              //                 margin: EdgeInsets.symmetric(horizontal: 5),
-              //                 decoration: BoxDecoration(
-              //                   borderRadius: BorderRadius.circular(12),
-              //                   image: DecorationImage(
-              //                     image: NetworkImage(img),
-              //                     fit: BoxFit.cover,
-              //                   ),
-              //                   border: Border.all(
-              //                     width: 1,
-              //                     color: Colors.grey.shade400,
-              //                   ),
-              //                 ),
-              //               );
-              //             },
-              //             options: CarouselOptions(
-              //               enlargeCenterPage: true,
-              //               aspectRatio: 4,
-              //               pauseAutoPlayOnTouch: true,
-              //               scrollPhysics: PageScrollPhysics(),
-              //               viewportFraction: 1,
-              //               onPageChanged: (index, reason) {
-              //                 setState(() {
-              //                   activeindex = index;
-              //                 });
-              //               },
-              //             ),
-              //           ),
-              //           SizedBox(height: 5),
-              //           buildindicator(),
-              //         ],
-              //       ),
-              //     ),
-              //   ),
-              // ),
-              // SliverPadding(
-              //   padding: const EdgeInsets.all(14),
-              //   sliver: SliverMasonryGrid.count(
-              //     crossAxisCount: 2,
-              //     mainAxisSpacing: 12,
-              //     crossAxisSpacing: 12,
-              //     childCount: categories2.length,
-              //     itemBuilder: (context, index) {
-              //       final items = categories2[index];
-              //       final bool tall = items['isTall'] == true;
-              //       return Container(
-              //         height: tall ? 212 : 100,
-              //         decoration: BoxDecoration(
-              //           color: const Color.fromARGB(255, 220, 227, 230),
-              //           borderRadius: BorderRadius.circular(12),
-              //         ),
-              //         child: Stack(
-              //           children: [
-              //             Container(
-              //               width: double.infinity,
-              //               height: double.infinity,
-              //               decoration: BoxDecoration(
-              //                 borderRadius: BorderRadius.circular(12),
-              //                 border: Border.all(
-              //                   width: 1,
-              //                   color: Colors.grey.shade400,
-              //                 ),
-              //               ),
-              //             ),
-              //             Positioned(
-              //               right: 5,
-              //               bottom: 5,
-              //               child: Image(
-              //                 image: NetworkImage(items['image']),
-              //                 height: 60,
-              //               ),
-              //             ),
-
-              //             Padding(
-              //               padding: const EdgeInsets.all(12.0),
-              //               child: Column(
-              //                 crossAxisAlignment: CrossAxisAlignment.start,
-              //                 children: [
-              //                   Text(
-              //                     items['title'],
-              //                     style: const TextStyle(
-              //                       fontSize: 16,
-              //                       fontWeight: FontWeight.bold,
-              //                     ),
-              //                   ),
-              //                   Text(
-              //                     items['subtitle'],
-              //                     style: const TextStyle(
-              //                       fontSize: 13,
-              //                       color: Colors.grey,
-              //                     ),
-              //                   ),
-              //                 ],
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       );
-              //     },
-              //   ),
-              // ),
               SliverPadding(
                 padding: EdgeInsets.all(12),
                 sliver: SliverToBoxAdapter(
@@ -254,7 +141,7 @@ class _HomePageState extends State<HomePage> {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(12),
-                      color: const Color.fromARGB(255, 220, 227, 230),
+                      color: Color.fromARGB(255, 211, 230, 214),
                       border: Border.all(width: 1, color: Colors.grey),
                     ),
                     child: Padding(
@@ -267,15 +154,10 @@ class _HomePageState extends State<HomePage> {
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
+                              color: Color.fromARGB(255, 17, 59, 24)
                             ),
                           ),
-                          // Text(
-                          //   'Subtitle and Attributes and others',
-                          //   style: const TextStyle(
-                          //     fontSize: 13,
-                          //     color: Colors.grey,
-                          //   ),
-                          // ),
+                          
                         ],
                       ),
                     ),
@@ -331,7 +213,7 @@ class _HomePageState extends State<HomePage> {
                               'More ->',
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Colors.grey,
+                                color: Colors.black,
                               ),
                             ),
                           ],
