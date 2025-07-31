@@ -1,4 +1,4 @@
-
+import 'package:demo/logins/forgot_password.dart';
 import 'package:demo/logins/signup.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -18,30 +18,31 @@ class _SigninState extends State<Signin> {
   bool _isVisible = true;
 
   Future<void> sign() async {
-  try {
-    await FirebaseAuth.instance.signInWithEmailAndPassword(
-      email: _emailCtrl.text.trim(),
-      password: _passCtrl.text.trim(),
-    );
-  } on FirebaseAuthException catch (e) {
-    print('Firebase Auth Error: ${e.message}');
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(e.message ?? 'Login failed')),
-    );
-  } catch (e) {
-    print('Unknown error: $e');
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Something went wrong')),
-    );
+    try {
+      await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailCtrl.text.trim(),
+        password: _passCtrl.text.trim(),
+      );
+    } on FirebaseAuthException catch (e) {
+      print('Firebase Auth Error: ${e.message}');
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(e.message ?? 'Login failed')));
+    } catch (e) {
+      print('Unknown error: $e');
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Something went wrong')));
+    }
   }
-}
 
   @override
-  void dispose(){
+  void dispose() {
     _emailCtrl.dispose();
     _passCtrl.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,7 +57,10 @@ class _SigninState extends State<Signin> {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: Image(image: AssetImage('assets/auth.jpg'),fit: BoxFit.cover,)
+                      child: Image(
+                        image: AssetImage('assets/auth.jpg'),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
@@ -76,7 +80,11 @@ class _SigninState extends State<Signin> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.home, size: 75, color: Colors.white),
+                            const Icon(
+                              Icons.home,
+                              size: 75,
+                              color: Colors.white,
+                            ),
                             // const SizedBox(width: 4),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,27 +163,38 @@ class _SigninState extends State<Signin> {
                                   controller: _emailCtrl,
                                   cursorColor: Colors.white,
                                   cursorWidth: 2,
-                                  inputFormatters: [
-                                    
-                                  ],
+                                  inputFormatters: [],
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
                                       return 'Email is required';
-                                    } 
+                                    }
                                     return null;
                                   },
-                                  style: const TextStyle(color: Colors.white, fontSize: 20),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                  ),
                                   decoration: InputDecoration(
-                                    prefixIcon: const Icon(Icons.call, color: Colors.white),
+                                    prefixIcon: const Icon(
+                                      Icons.call,
+                                      color: Colors.white,
+                                    ),
                                     hintText: "Email",
-                                    hintStyle: const TextStyle(color: Colors.white, fontSize: 24),
+                                    hintStyle: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 24,
+                                    ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: Colors.white),
+                                      borderSide: const BorderSide(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: Colors.white),
+                                      borderSide: const BorderSide(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                     errorStyle: const TextStyle(
                                       color: Colors.orangeAccent,
@@ -184,7 +203,10 @@ class _SigninState extends State<Signin> {
                                     ),
                                     errorBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: Colors.redAccent, width: 2),
+                                      borderSide: const BorderSide(
+                                        color: Colors.redAccent,
+                                        width: 2,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -202,9 +224,15 @@ class _SigninState extends State<Signin> {
                                     }
                                     return null;
                                   },
-                                  style: const TextStyle(color: Colors.white, fontSize: 20),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                  ),
                                   decoration: InputDecoration(
-                                    prefixIcon: const Icon(Icons.lock_outline, color: Colors.white),
+                                    prefixIcon: const Icon(
+                                      Icons.lock_outline,
+                                      color: Colors.white,
+                                    ),
                                     suffixIcon: IconButton(
                                       onPressed: () {
                                         setState(() {
@@ -212,19 +240,28 @@ class _SigninState extends State<Signin> {
                                         });
                                       },
                                       icon: Icon(
-                                        _isVisible ? Icons.visibility : Icons.visibility_off,
+                                        _isVisible
+                                            ? Icons.visibility
+                                            : Icons.visibility_off,
                                         color: Colors.white,
                                       ),
                                     ),
                                     hintText: "Password",
-                                    hintStyle: const TextStyle(color: Colors.white, fontSize: 24),
+                                    hintStyle: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 24,
+                                    ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: Colors.white),
+                                      borderSide: const BorderSide(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: Colors.white),
+                                      borderSide: const BorderSide(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                     errorStyle: const TextStyle(
                                       color: Colors.orangeAccent,
@@ -233,7 +270,10 @@ class _SigninState extends State<Signin> {
                                     ),
                                     errorBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: Colors.redAccent, width: 2),
+                                      borderSide: const BorderSide(
+                                        color: Colors.redAccent,
+                                        width: 2,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -267,27 +307,49 @@ class _SigninState extends State<Signin> {
                                     ),
                                   ),
                                 ),
-                                SizedBox(height: 15),
-                                TextButton(
-                                  onPressed: () {},
-                                  child: const Text(
-                                    "Forget password?",
-                                    style: TextStyle(color: Colors.white, fontSize: 24),
-                                  ),
+                                SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (con) => ForgotPassword(),
+                                          ),
+                                        );
+                                      },
+                                      child: const Text(
+                                        "Forget password?",
+                                        style: TextStyle(
+                                          color: Colors.blue,
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(height: 40),
+                                const SizedBox(height: 30),
                                 const Text(
                                   "Don't have an account?",
-                                  style: TextStyle(color: Colors.white, fontSize: 20),
-                                ),SizedBox(height: 15,),
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                  ),
+                                ),
+                                SizedBox(height: 15),
                                 TextButton(
                                   onPressed: () {
                                     Navigator.push(
                                       context,
-                                      MaterialPageRoute(builder: (context) => Signup()),
+                                      MaterialPageRoute(
+                                        builder: (context) => Signup(),
+                                      ),
                                     );
                                   },
-                                  
+
                                   child: const Text(
                                     "Sign Up",
                                     style: TextStyle(

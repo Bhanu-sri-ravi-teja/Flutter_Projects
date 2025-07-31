@@ -4,7 +4,6 @@ import 'package:demo/screens/bottomnav/profiletiles/notifications.dart';
 import 'package:demo/screens/bottomnav/profiletiles/privacy.dart';
 import 'package:demo/screens/bottomnav/profiletiles/settings.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 class Profile extends StatelessWidget {

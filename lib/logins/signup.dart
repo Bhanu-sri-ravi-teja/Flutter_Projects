@@ -1,5 +1,6 @@
 
 import 'package:demo/logins/signin.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -12,10 +13,26 @@ class Signup extends StatefulWidget {
 
 class _SignupState extends State<Signup> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _phoneCtrl = TextEditingController();
+  final TextEditingController _emailCtrl = TextEditingController();
   final TextEditingController _passCtrl = TextEditingController();
   final TextEditingController _nameCtrl = TextEditingController();
   bool _isVisible = true;
+  bool Auth = false;
+
+  Future <void> SignUp() async {
+    try{
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: _emailCtrl.text.trim(), password: _passCtrl.text.trim());
+      Navigator.pop(  
+      context,
+      MaterialPageRoute(builder: (context) => Signin()),
+    );
+    }on FirebaseAuthException catch (e){
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? 'Signin failed'))
+      );
+    }
+    
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,57 +167,39 @@ class _SignupState extends State<Signup> {
                                   ),
                                 ),
                                 child: TextFormField(
-                                  controller: _phoneCtrl,
-                                  keyboardType: TextInputType.number,
+                                  controller: _emailCtrl,
                                   cursorColor: Colors.white,
                                   cursorWidth: 2,
                                   inputFormatters: [
-                                    FilteringTextInputFormatter.digitsOnly,
-                                    LengthLimitingTextInputFormatter(10),
+                                    
                                   ],
                                   validator: (value) {
                                     if (value == null || value.isEmpty) {
-                                      return 'Phone number is required';
-                                    } else if (!RegExp(
-                                      r'^[0-9]{10}$',
-                                    ).hasMatch(value)) {
-                                      return 'Enter a valid 10-digit phone number';
-                                    }
+                                      return 'Email is required';
+                                    } 
                                     return null;
                                   },
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                  ),
+                                  style: const TextStyle(color: Colors.white, fontSize: 20),
                                   decoration: InputDecoration(
-                                    prefixIcon: Icon(
-                                      Icons.call,
-                                      color: Colors.white,
-                                    ),
-                                    hintText: "Phone number",
-                                    hintStyle: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 24,
-                                    ),
+                                    prefixIcon: const Icon(Icons.call, color: Colors.white),
+                                    hintText: "Email",
+                                    hintStyle: const TextStyle(color: Colors.white, fontSize: 24),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: Colors.white),
+                                      borderSide: const BorderSide(color: Colors.white),
                                     ),
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(color: Colors.white),
+                                      borderSide: const BorderSide(color: Colors.white),
                                     ),
-                                    errorStyle: TextStyle(
+                                    errorStyle: const TextStyle(
                                       color: Colors.orangeAccent,
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                     ),
                                     errorBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: BorderSide(
-                                        color: Colors.redAccent,
-                                        width: 2,
-                                      ),
+                                      borderSide: const BorderSide(color: Colors.redAccent, width: 2),
                                     ),
                                   ),
                                 ),
@@ -279,7 +278,7 @@ class _SignupState extends State<Signup> {
                                   onPressed: () {
                                     if (_formKey.currentState!.validate()) {
                                       debugPrint('Name: ${_nameCtrl.text}');
-                                      debugPrint('Phone: ${_phoneCtrl.text}');
+                                      debugPrint('Phone: ${_emailCtrl.text}');
                                       debugPrint('Password: ${_passCtrl.text}');
                                     }
                                   },

@@ -1,6 +1,5 @@
 import 'package:demo/screens/bottomnav/community.dart';
 import 'package:demo/screens/bottomnav/homepage.dart';
-import 'package:demo/screens/bottomnav/more.dart';
 import 'package:demo/screens/bottomnav/profile.dart';
 import 'package:demo/screens/bottomnav/updates/home/update_home.dart';
 import 'package:flutter/material.dart';
