@@ -1,7 +1,9 @@
 import 'package:demo/screens/weather/weatherapi.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:weather/weather.dart';
+import 'package:lottie/lottie.dart';
 import 'dart:ui';
 
 class WeatherCard extends StatefulWidget {
@@ -12,6 +14,7 @@ class WeatherCard extends StatefulWidget {
 }
 
 class _WeatherCardState extends State<WeatherCard> {
+  DateTime now = DateTime.now();
   final WeatherFactory _wf = WeatherFactory(OPENWEATHER_API_KEY);
   List<Weather> _forecast = [];
   Weather? _todayWeather;
@@ -54,14 +57,15 @@ class _WeatherCardState extends State<WeatherCard> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: _forecast.isEmpty
-          ? const Center(child: CircularProgressIndicator())
-          : PageView.builder(
-              itemCount: _forecast.length,
-              itemBuilder: (context, index) {
-                return _weatherCard(_forecast[index], index == 0);
-              },
-            ),
+      body:
+          _forecast.isEmpty
+              ? const Center(child: CircularProgressIndicator())
+              : PageView.builder(
+                itemCount: _forecast.length,
+                itemBuilder: (context, index) {
+                  return _weatherCard(_forecast[index], index == 0);
+                },
+              ),
     );
   }
 
@@ -70,83 +74,150 @@ class _WeatherCardState extends State<WeatherCard> {
       padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 16.0),
       child: Container(
         width: double.infinity,
-         height: MediaQuery.of(context).size.height * 0.33,
-      
+        height: MediaQuery.of(context).size.height * 0.25,
+
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12.0),
-          image: DecorationImage(
-            image: AssetImage(
-              'assets/${getBackgroundImage(weather.weatherDescription, weather.date)}',
-            ),
-            fit: BoxFit.cover,
-          ),
+          borderRadius: BorderRadius.circular(34.0),
+          color: const Color.fromARGB(255, 174, 211, 223),
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(30),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 70,
+              decoration: BoxDecoration(
+                color: Colors.black12,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(34),
+                  topRight: Radius.circular(34),
+                ),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Row(
+                  children: [
+                    Text(
+                      DateFormat('EEEE').format(now),
+                      style: GoogleFonts.michroma(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      // style: TextStyle(
+                      //   fontSize: 28,
+                      //   fontWeight: FontWeight.w600,
+                      // ),
+                    ),
+                    Spacer(),
+                    Text(
+                      DateFormat('hh:mm a').format(now),
+                      style: GoogleFonts.michroma(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 20),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    DateFormat("d MMMM, EEEE").format(weather.date!),
-                    style: const TextStyle(color: Colors.white, fontSize: 14),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    weather.areaName ?? "Location",
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
+                    "${weather.temperature?.celsius?.toStringAsFixed(0)}°",
+                    style: GoogleFonts.orbitron(
+                      fontSize: 60,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const Spacer(),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          "${weather.temperature?.celsius?.toStringAsFixed(0)}°C",
-                          style: const TextStyle(
-                            fontSize: 44,
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          weather.weatherDescription ?? "",
-                          style: const TextStyle(
-                            fontSize: 18,
-                            color: Colors.white,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        _rowWithIcon(Icons.water_drop,
-                            "Humidity: ${weather.humidity}%"),
-                        _rowWithIcon(Icons.air,
-                            "Wind: ${weather.windSpeed?.toStringAsFixed(1)} m/s"),
-                        _rowWithIcon(Icons.speed,
-                            "Pressure: ${weather.pressure} hPa"),
-                        const SizedBox(height: 8),
-                        if (isToday && _todayWeather != null) ...[
-                          _rowWithIcon(Icons.wb_twilight,
-                              "Sunrise: ${_formatTime(_todayWeather?.sunrise)}"),
-                          _rowWithIcon(Icons.nightlight_round,
-                              "Sunset: ${_formatTime(_todayWeather?.sunset)}"),
-                        ],
-                      ],
-                    ),
+                  Spacer(),
+                  Lottie.asset(
+                    'assets/weather/thunder.json',
+                    height: 160,
+                    width: 160,
                   ),
+                  SizedBox(width: 10,)
                 ],
               ),
             ),
-          ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        text: "Wind: ",
+                        style: GoogleFonts.michroma(fontSize: 12),
+                        children: [
+                          TextSpan(
+                            text:
+                                "${weather.windSpeed?.toStringAsFixed(1)} m/s",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text.rich(
+                      TextSpan(
+                        text: "Pressure: ",
+                        style: GoogleFonts.michroma(fontSize: 12),
+                        children: [
+                          TextSpan(
+                            text: "${weather.pressure} hPa",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text.rich(
+                      TextSpan(
+                        text: "Humidity: ",
+                        style: GoogleFonts.michroma(fontSize: 12),
+                        children: [
+                          TextSpan(
+                            text: "${weather.humidity}%",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        text: "Sunrise: ",
+                        style: GoogleFonts.michroma(fontSize: 12),
+                        children: [
+                          TextSpan(
+                            text: "${_formatTime(_todayWeather?.sunrise)}",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text.rich(
+                      TextSpan(
+                        text: "Sunset: ",
+                        style: GoogleFonts.michroma(fontSize: 12),
+                        children: [
+                          TextSpan(
+                            text: "${_formatTime(_todayWeather?.sunset)}",
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
@@ -160,12 +231,7 @@ class _WeatherCardState extends State<WeatherCard> {
         children: [
           Icon(icon, color: Colors.white, size: 16),
           const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              text,
-              style: _infoTextStyle(),
-            ),
-          ),
+          Flexible(child: Text(text, style: _infoTextStyle())),
         ],
       ),
     );

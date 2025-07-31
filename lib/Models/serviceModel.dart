@@ -24,7 +24,7 @@ class ServiceModel {
 
 final List<ServiceModel> services = [
   ServiceModel(
-    title: 'Health Support',
+    title: 'HEALTH SERVICES',
     subtitle: 'Motor, Health & more',
     image: 'assets/Assets/doctor.png',
     isTall: true,
@@ -32,14 +32,14 @@ final List<ServiceModel> services = [
     icon: Icons.health_and_safety_outlined,
   ),
   ServiceModel(
-    title: 'Agriculture Info',
+    title: 'AGRICULTURAL',
     subtitle: 'Personal, Gold and More',
     image: 'https://cdn-icons-png.freepik.com/512/3227/3227831.png',
     destination: AgricultureInfoScreen(),
     icon: Icons.agriculture_outlined,
   ),
   ServiceModel(
-    title: 'Events',
+    title: 'EVENTS',
     subtitle: 'Save Daily, Gold SIP',
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
     destination: HomeScreenPage(),
@@ -47,7 +47,7 @@ final List<ServiceModel> services = [
     icon: Icons.event_available_outlined,
   ),
   ServiceModel(
-    title: 'Alerts',
+    title: 'ALERTS',
     subtitle: 'Save Daily, Gold SIP',
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
     destination: AlertDialog(),
