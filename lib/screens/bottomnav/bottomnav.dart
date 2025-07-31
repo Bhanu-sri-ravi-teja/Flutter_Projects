@@ -3,6 +3,7 @@ import 'package:demo/screens/bottomnav/homepage.dart';
 import 'package:demo/screens/bottomnav/profile.dart';
 import 'package:demo/screens/bottomnav/updates/home/update_home.dart';
 import 'package:flutter/material.dart';
+import 'package:convex_bottom_bar/convex_bottom_bar.dart';
 
 class Bottomnav extends StatefulWidget {
   const Bottomnav({super.key});
@@ -24,38 +25,59 @@ class _BottomnavState extends State<Bottomnav> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: SizedBox(
-        height: 100,
-        child: BottomNavigationBar(
-          backgroundColor: Colors.white,
-          showUnselectedLabels: false,
-          currentIndex: selectedindex,
-          selectedLabelStyle: TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-          ),
+        height: 80,
+        child: 
+        // BottomNavigationBar(
+        //   backgroundColor: Colors.white,
+        //   showUnselectedLabels: false,
+        //   currentIndex: selectedindex,
+        //   selectedLabelStyle: TextStyle(
+        //     fontSize: 15,
+        //     fontWeight: FontWeight.bold,
+        //   ),
 
-          selectedItemColor: const Color.fromARGB(255, 13, 14, 15),
+        //   selectedItemColor: const Color.fromARGB(255, 13, 14, 15),
+        //   onTap: navigation,
+        //   type: BottomNavigationBarType.fixed,
+        //   items: [
+        //     BottomNavigationBarItem(
+        //       icon: Icon(Icons.home_outlined, size: 29),
+        //       label: 'Home',
+        //     ),
+        //     BottomNavigationBarItem(
+        //       icon: Icon(Icons.newspaper_outlined, size: 29),
+        //       label: 'Updates',
+        //     ),
+        //     BottomNavigationBarItem(
+        //       icon: Icon(Icons.group, size: 29),
+        //       label: 'Community',
+        //     ),
+        //     BottomNavigationBarItem(
+        //       icon: Icon(Icons.person, size: 29),
+        //       label: 'More',
+        //     ),
+        //   ],
+        // ),
+
+        ConvexAppBar(
+          
+          backgroundColor: Colors.white,
+          activeColor: Colors.lightBlueAccent,
+          color: Colors.black,
+          elevation: 0,
+          // curveSize: 90,
+          initialActiveIndex: 0,
+          height: 46,
           onTap: navigation,
-          type: BottomNavigationBarType.fixed,
+          style: TabStyle.reactCircle,
+          top: -25,
+        
           items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined, size: 29),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.newspaper_outlined, size: 29),
-              label: 'Updates',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.group, size: 29),
-              label: 'Community',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person, size: 29),
-              label: 'More',
-            ),
-          ],
-        ),
+          TabItem(icon: Icon(Icons.home_outlined, size: 29),title: 'Home' ),
+          TabItem(icon: Icon(Icons.newspaper_outlined, size: 29),title: 'Updates'),
+          TabItem(icon: Icon(Icons.group, size: 29),title: 'Community',),
+          TabItem(icon: Icon(Icons.person, size: 29),title: 'More',)
+        ])
       ),
       body: Center(child: pages[selectedindex]),
     );
