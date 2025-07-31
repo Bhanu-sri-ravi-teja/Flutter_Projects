@@ -198,90 +198,111 @@ Always include a disclaimer that your advice is not a substitute for professiona
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'AI Symptoms Checker',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+    return Container(
+      height: double.infinity,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.blue.shade100,
+            Colors.blue.shade100,
+            const Color.fromARGB(255, 247, 250, 199),
+            //Colors.yellow.shade200
+          ],
         ),
-        backgroundColor: const Color.fromARGB(255, 104, 222, 237),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView.builder(
-              itemCount: _chatHistory.length,
-              itemBuilder: (context, index) {
-                final message = _chatHistory[index];
-                return ListTile(
-                  title: Align(
-                    alignment:
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          title: const Text(
+            'AI Symptoms Checker',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+          ),
+        ),
+        body: Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                itemCount: _chatHistory.length,
+                itemBuilder: (context, index) {
+                  final message = _chatHistory[index];
+                  return ListTile(
+                    title: Align(
+                      alignment:
+                          message['role'] == 'user'
+                              ? Alignment.topRight
+                              : Alignment.topLeft,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black12,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: _buildHighlightedText(message['text']!),
+                        ),
+                      ),
+                    ),
+                    leading:
                         message['role'] == 'user'
-                            ? Alignment.topRight
-                            : Alignment.topLeft,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.black12,
-                        borderRadius: BorderRadius.circular(16),
+                            ? const Icon(
+                              Icons.person,
+                              color: Colors.transparent,
+                            )
+                            : const Icon(Icons.smart_toy_outlined),
+                  );
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _textController,
+                      decoration: InputDecoration(
+                        hintText: 'Enter your symptoms...',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(38),
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(38),
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(38),
+                          borderSide: BorderSide(color: Colors.black),
+                        ),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: _buildHighlightedText(message['text']!),
-                      ),
+                      onSubmitted: (value) {
+                        if (value.isNotEmpty) {
+                          _sendMessage();
+                        }
+                      },
                     ),
                   ),
-                  leading:
-                      message['role'] == 'user'
-                          ? const Icon(Icons.person, color: Colors.transparent)
-                          : const Icon(Icons.smart_toy_outlined),
-                );
-              },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _textController,
-                    decoration: InputDecoration(
-                      hintText: 'Enter your symptoms...',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(38),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(38),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(38),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                    ),
-                    onSubmitted: (value) {
-                      if (value.isNotEmpty) {
-                        _sendMessage();
-                      }
-                    },
+                  IconButton(
+                    icon:
+                        _isLoading
+                            ? const CircularProgressIndicator()
+                            : const Icon(Icons.send),
+                    onPressed: _sendMessage,
                   ),
-                ),
-                IconButton(
-                  icon:
-                      _isLoading
-                          ? const CircularProgressIndicator()
-                          : const Icon(Icons.send),
-                  onPressed: _sendMessage,
-                ),
-                IconButton(
-                  icon: const Icon(Icons.add_a_photo),
-                  onPressed: _sendImage,
-                ),
-              ],
+                  IconButton(
+                    icon: const Icon(Icons.add_a_photo),
+                    onPressed: _sendImage,
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

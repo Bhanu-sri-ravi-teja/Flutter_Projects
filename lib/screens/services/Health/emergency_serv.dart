@@ -13,7 +13,7 @@ class EmergencyServ extends StatelessWidget {
     {
       'title': 'Ambulance🚑',
       'description': 'Emergency medical assistance',
-      'number': '102',
+      'number': '108',
       'icon': 'assets/icons/ambulance.png',
     },
     {
@@ -25,7 +25,7 @@ class EmergencyServ extends StatelessWidget {
     {
       'title': 'Disaster Helpline🌊',
       'description': 'Support during natural disasters',
-      'number': '108',
+      'number': '112',
       'icon': 'assets/icons/disaster.png',
     },
     {
@@ -82,6 +82,7 @@ class EmergencyServ extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
               ListView.builder(
+                padding: EdgeInsets.all(0),
                 scrollDirection: Axis.vertical,
                 shrinkWrap: true,
                 itemCount: emergencyServices.length,
@@ -128,7 +129,7 @@ class EmergencyServ extends StatelessWidget {
                                 color: Color.fromARGB(255, 2, 33, 86),
                               ),
                             ),
-                            SizedBox(width: 5),
+                            SizedBox(width: 15),
                           ],
                         ),
                       ),
