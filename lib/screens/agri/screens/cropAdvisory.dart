@@ -49,9 +49,8 @@ class _CropAdvisoryScreenState extends State<CropAdvisoryScreen> {
         title: Text(
           "Crop Advisory",
           style: TextStyle(
-            color: Colors.white,
             fontSize: 20,
-            fontWeight: FontWeight.bold,
+           
           ),
         ),
       ),

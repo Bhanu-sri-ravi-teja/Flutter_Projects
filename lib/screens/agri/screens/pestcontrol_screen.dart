@@ -1,6 +1,6 @@
-import 'package:demo/screens/agri/screens/pest_fulldetails_screen.dart';
+import 'package:demo/screens/agri/screens/pest_details_screen.dart';
+import 'package:demo/screens/agri/screens/pest_identification_screen.dart';
 import 'package:flutter/material.dart';
-import '../data/pest_data.dart';
 
 class PestControlScreen extends StatefulWidget {
   const PestControlScreen({super.key});
@@ -10,6 +10,18 @@ class PestControlScreen extends StatefulWidget {
 }
 
 class _PestControlScreenState extends State<PestControlScreen> {
+  List<Map<String,dynamic>> typesOfPestIdentification=[
+    {
+      "icon": Icons.pest_control_rounded,
+      "title": "pest Details",
+      "subtitle":"It will navigate to pest details",
+    },
+    {
+      "icon": Icons.search_outlined,
+      "title": "Pest Identification",
+      "subtitle":"It will navigate to pest Identifiactioon Screen",
+    }
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,73 +29,63 @@ class _PestControlScreenState extends State<PestControlScreen> {
         backgroundColor: Colors.green.shade700,
         title: Text("Pest Control"),
       ),
-      body: GridView.builder(
-        itemCount: pestDetails.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-
-          childAspectRatio: 3 / 4,
-        ),
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: const EdgeInsets.all(15),
-            child: GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder:
-                        (context) => PestFullDetailsScreen(
-                          pestFullDetails: pestDetails[index],
-                        ),
-                  ),
-                );
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.green.shade100,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.green.shade400.withOpacity(0.3),
-                      blurRadius: 6,
-                      offset: Offset(2, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        topRight: Radius.circular(20),
-                      ),
-                      child: Image.asset(
-                        pestDetails[index]['image'],
-                        fit: BoxFit.cover,
-                        width: double.infinity,
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                itemCount: typesOfPestIdentification.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    child: GestureDetector(
+                      onTap: () {
+                        if(index==1){
+                          Navigator.push(context,MaterialPageRoute(builder:(context)=> PestIdentificationScreen()));
+                        }
+                        else if(index==0){
+                          Navigator.push(context,MaterialPageRoute(builder: (context)=>PestDetailsScreen()));
+                        }
+                      },
+                      child: Container(
                         height: 150,
-                      ),
-                    ),
-                    SizedBox(height: 15),
-                    Center(
-                      child: Text(
-                        pestDetails[index]['name'],
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.green.shade700,
+                        decoration: BoxDecoration(
+                          color: Colors.green.shade50,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Center(
+                          child: ListTile(
+                            leading: Icon(
+                              typesOfPestIdentification[index]['icon'],
+                              size: 60,
+                              color: Colors.green.shade700,
+                            ),
+                            title: Text(
+                              typesOfPestIdentification[index]['title'],
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
+                            ),
+                            subtitle: Text(
+                              typesOfPestIdentification[index]['subtitle'],
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 18,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
             ),
-          );
-        },
+          ],
+        ),
       ),
     );
   }
