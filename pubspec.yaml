@@ -84,6 +84,7 @@ flutter:
     - assets/plants/
     - assets/health/emergency_logo.png
     - assets/weather/
+    - assets/pests/
     
 
   # An image asset can refer to one or more resolution-specific "variants", see

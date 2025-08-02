@@ -1,7 +1,7 @@
 List<Map<String, dynamic>> pestDetails = [
   {
     "name": "Brown Plant Hopper",
-    "image": "assets/plants/brownplanthooper.jpeg",
+    "image": "assets/pests/brownhopper.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Imidacloprid 17.8% SL** mixed with water.
@@ -25,7 +25,7 @@ Use **Imidacloprid 17.8% SL** mixed with water.
   },
   {
     "name": "Green Leaf Hopper",
-    "image": "assets/pests/green_leaf_hopper.png",
+    "image": "assets/pests/greenhopper.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Thiamethoxam 25% WG**.
@@ -47,7 +47,7 @@ Use **Thiamethoxam 25% WG**.
   },
   {
     "name": "Rice Bug",
-    "image": "assets/pests/rice_bug.png",
+    "image": "assets/pests/ricebug.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Chlorpyrifos 20% EC**.
@@ -69,7 +69,7 @@ Use **Chlorpyrifos 20% EC**.
   },
   {
     "name": "Termites",
-    "image": "assets/pests/termites.png",
+    "image": "assets/pests/termites.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Chlorpyrifos 20% EC** or **Fipronil 5% SC**.
@@ -91,7 +91,7 @@ Use **Chlorpyrifos 20% EC** or **Fipronil 5% SC**.
   },
   {
     "name": "Grasshoppers",
-    "image": "assets/pests/grasshopper.png",
+    "image": "assets/pests/grasshopper.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Malathion 50% EC**.
@@ -113,7 +113,7 @@ Use **Malathion 50% EC**.
   },
   {
     "name": "Aphids",
-    "image": "assets/pests/aphids.png",
+    "image": "assets/pests/aphids.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Dimethoate 30% EC**.
@@ -135,7 +135,7 @@ Use **Dimethoate 30% EC**.
   },
   {
     "name": "Cotton Bollworm",
-    "image": "assets/pests/cotton_bollworm.png",
+    "image": "assets/pests/cottonballworm.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Spinosad 45% SC**.
@@ -157,7 +157,7 @@ Use **Spinosad 45% SC**.
   },
   {
     "name": "Red Hairy Caterpillar",
-    "image": "assets/pests/red_hairy_caterpillar.png",
+    "image": "assets/pests/redcaterpillar.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Quinalphos 25% EC**.
@@ -179,7 +179,7 @@ Use **Quinalphos 25% EC**.
   },
   {
     "name": "Whiteflies",
-    "image": "assets/pests/whiteflies.png",
+    "image": "assets/pests/whiteflies.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Buprofezin 25% SC** or **Imidacloprid**.
@@ -201,7 +201,7 @@ Use **Buprofezin 25% SC** or **Imidacloprid**.
   },
   {
     "name": "Helicoverpa Armigera",
-    "image": "assets/pests/helicoverpa_armigera.png",
+    "image": "assets/pests/helicoverpaarmigera.jpg",
     "details": """
 🧪 *How to Use:*  
 Use **Emamectin Benzoate 5% SG**.
