@@ -1,3 +1,4 @@
+import 'package:demo/screens/bottomnav/navbar_visibility_provider.dart';
 import 'package:demo/screens/services/Health/HealthScore/score.dart';
 import 'package:demo/screens/services/Health/disease_warn.dart';
 import 'package:demo/screens/services/Health/emergency_serv.dart';
@@ -7,6 +8,7 @@ import 'package:demo/screens/services/Health/schemes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:demo/screens/services/Health/nearHospitals.dart';
+import 'package:provider/provider.dart';
 
 class Health extends StatefulWidget {
   const Health({super.key});
@@ -247,10 +249,11 @@ class _HealthState extends State<Health> {
                             );
                           }
                           if (tile["name"] == "Symptom Checker") {
+                            Provider.of<NavbarVisibilityProvider>(context, listen: false).hideNavBar();
                             Navigator.push(
                               context,
                               MaterialPageRoute(builder: (_) => AiChatScreen()),
-                            );
+                            ).then((_) => Provider.of<NavbarVisibilityProvider>(context, listen: false).showNavBar());
                           }
                         },
 

@@ -8,7 +8,7 @@ class DiseaseWarn extends StatelessWidget {
       "disease": "Dengue Fever",
       "riskLevel": "High Risk",
       "riskColor": const Color.fromARGB(255, 238, 30, 15),
-      "district": "Pune, Maharashtra",
+      "district": "Kakinada, Andhrapradesh",
       "issuedDate": "26 July 2025",
       "precaution": "Use mosquito repellents, wear full-sleeves",
       "icon": Icons.warning_amber,
@@ -17,7 +17,7 @@ class DiseaseWarn extends StatelessWidget {
       "disease": "Malaria",
       "riskLevel": "Moderate Risk",
       "riskColor": const Color.fromARGB(255, 253, 170, 45),
-      "district": "Pune, Maharashtra",
+      "district": "Kakinada, Andhrapradesh",
       "issuedDate": "20 July 2025",
       "precaution": "Sleep under an insecticide-treated net",
       "icon": Icons.bug_report,
@@ -26,7 +26,7 @@ class DiseaseWarn extends StatelessWidget {
       "disease": "COVID-19",
       "riskLevel": "Moderate Risk",
       "riskColor": const Color.fromARGB(255, 253, 170, 45),
-      "district": "Pune, Maharashtra",
+      "district": "Kakinada, Andhrapradesh",
       "issuedDate": "15 July 2025",
       "precaution": "Wear a mask, maintain distance",
       "icon": Icons.coronavirus,
@@ -35,7 +35,7 @@ class DiseaseWarn extends StatelessWidget {
       "disease": "Chikungunya",
       "riskLevel": "Moderate Risk",
       "riskColor": const Color.fromARGB(255, 253, 170, 45),
-      "district": "Nashik, Maharashtra",
+      "district": "Kakinada, Andhrapradesh",
       "issuedDate": "18 July 2025",
       "precaution": "Avoid stagnant water, wear protective clothing",
       "icon": Icons.warning_amber,
@@ -85,10 +85,7 @@ class DiseaseWarn extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ListView.builder(
-                shrinkWrap: true,
-                itemCount: diseaseAlerts.length,
-                itemBuilder: (context, index) {
+              ...diseaseAlerts.map((disease) {
                   return Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Card(
@@ -102,7 +99,7 @@ class DiseaseWarn extends StatelessWidget {
                               child: CircleAvatar(
                                 radius: 30,
                                 child: Icon(
-                                  diseaseAlerts[index]['icon'],
+                                  disease['icon'],
                                   size: 30,
                                 ),
                               ),
@@ -114,7 +111,7 @@ class DiseaseWarn extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    diseaseAlerts[index]['disease'],
+                                    disease['disease'],
 
                                     style: TextStyle(
                                       fontSize: 24,
@@ -123,23 +120,23 @@ class DiseaseWarn extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    diseaseAlerts[index]['riskLevel'],
+                                    disease['riskLevel'],
                                     style: TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.w600,
-                                      color: diseaseAlerts[index]['riskColor'],
+                                      color: disease['riskColor'],
                                     ),
                                   ),
                                   Text(
-                                    diseaseAlerts[index]['district'],
+                                    disease['district'],
                                     style: TextStyle(fontSize: 18),
                                   ),
                                   Text(
-                                    diseaseAlerts[index]['issuedDate'],
+                                    disease['issuedDate'],
                                     style: TextStyle(fontSize: 18),
                                   ),
                                   Text(
-                                    diseaseAlerts[index]['precaution'],
+                                    disease['precaution'],
                                     maxLines: 1,
                                     style: TextStyle(
                                       fontSize: 18,

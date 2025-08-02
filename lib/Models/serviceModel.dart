@@ -1,3 +1,4 @@
+import 'package:demo/alerts/alerts_screen.dart';
 import 'package:demo/screens/agri/screens/agriculture_info.dart';
 import 'package:demo/screens/services/events.dart';
 import 'package:demo/screens/services/Health/health.dart';
@@ -50,7 +51,7 @@ final List<ServiceModel> services = [
     title: 'ALERTS',
     subtitle: 'Save Daily, Gold SIP',
     image: 'https://cdn-icons-png.freepik.com/512/9281/9281826.png',
-    destination: AlertDialog(),
+    destination: AlertsScreen(),
     icon: Icons.notifications_active_outlined,
   ),
 ];

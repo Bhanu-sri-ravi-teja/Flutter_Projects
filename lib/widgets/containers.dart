@@ -20,8 +20,9 @@ class ServiceContainer extends StatelessWidget {
       child: Container(
         height: 110,
         decoration: BoxDecoration(
-          boxShadow: [BoxShadow(color: Colors.grey, spreadRadius: 1)],
-          color: Color.fromARGB(255, 211, 230, 214),
+          boxShadow: [BoxShadow(color: Colors.black, spreadRadius: 1)],
+          color: Color.fromARGB(255, 222, 230, 223),
+          //color: Color.fromARGB(255, 211, 240, 251),
           borderRadius: BorderRadius.circular(12),
           //border: Border.all(color: Colors.grey.shade600),
         ),
@@ -41,7 +42,8 @@ class ServiceContainer extends StatelessWidget {
                 child: Icon(
                   service.icon,
                   size: 34,
-                  color: Color.fromARGB(255, 17, 59, 24),
+                  color: //Color.fromARGB(255, 17, 59, 24),
+                          Colors.black,
                 ),
               ),
               SizedBox(height: 5),
@@ -50,7 +52,7 @@ class ServiceContainer extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: Color.fromARGB(255, 17, 59, 24),
+                  color: Colors.black,
                   letterSpacing: 0.5,
                 ),
               ),

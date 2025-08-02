@@ -1,6 +1,5 @@
 
-
-import 'package:demo/screens/bottomnav/bottomnav.dart';
+import 'package:demo/screens/bottomnav/bottomNavv.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -72,7 +71,7 @@ class _OTPState extends State<OTP> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => Bottomnav()),
+                MaterialPageRoute(builder: (context) => GoogleNav()),
               );
             },
             child: Text(

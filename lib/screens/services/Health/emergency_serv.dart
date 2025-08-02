@@ -8,7 +8,7 @@ class EmergencyServ extends StatelessWidget {
       'title': 'Police👮',
       'description': 'Law enforcement and\npublic safety',
       'number': '100',
-      'icon': 'assets/icons/police.png', // Add your asset path
+      'icon': 'assets/icons/police.png',
     },
     {
       'title': 'Ambulance🚑',
@@ -45,17 +45,13 @@ class EmergencyServ extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: double.infinity,
-      width: double.infinity,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
-
           end: Alignment.bottomCenter,
           colors: [
             Colors.blue.shade200,
             const Color.fromARGB(255, 241, 245, 180),
-            //Colors.yellow.shade200
           ],
         ),
       ),
@@ -81,62 +77,55 @@ class EmergencyServ extends StatelessWidget {
                 width: 200,
                 fit: BoxFit.cover,
               ),
-              ListView.builder(
-                padding: EdgeInsets.all(0),
-                scrollDirection: Axis.vertical,
-                shrinkWrap: true,
-                itemCount: emergencyServices.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            SizedBox(width: 5),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    emergencyServices[index]['title'],
-                                    style: TextStyle(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w600,
-                                      color: Color.fromARGB(255, 2, 33, 86),
-                                    ),
+              ...emergencyServices.map((service) {
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Row(
+                        children: [
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  service['title'],
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color.fromARGB(255, 2, 33, 86),
                                   ),
-                                  Text(
-                                    emergencyServices[index]['description'],
-                                    maxLines: 2,
-                                    style: TextStyle(
-                                      fontSize: 20,
-                                      color: Color.fromARGB(255, 9, 9, 9),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
+                                ),
+                                Text(
+                                  service['description'],
+                                  maxLines: 2,
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    color: Color.fromARGB(255, 9, 9, 9),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            SizedBox(width: 5),
-                            Text(
-                              emergencyServices[index]['number'],
-                              style: TextStyle(
-                                fontSize: 36,
-                                fontWeight: FontWeight.w600,
-                                color: Color.fromARGB(255, 2, 33, 86),
-                              ),
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            service['number'],
+                            style: const TextStyle(
+                              fontSize: 36,
+                              fontWeight: FontWeight.w600,
+                              color: Color.fromARGB(255, 2, 33, 86),
                             ),
-                            SizedBox(width: 15),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(width: 15),
+                        ],
                       ),
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              }).toList(),
             ],
           ),
         ),

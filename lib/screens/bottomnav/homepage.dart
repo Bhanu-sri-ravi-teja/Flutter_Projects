@@ -1,3 +1,4 @@
+import 'package:demo/claculator/home_page.dart';
 import 'package:demo/screens/services/Health/health.dart';
 import 'package:demo/screens/weather/weather.dart';
 import 'package:demo/widgets/containers.dart';
@@ -56,7 +57,6 @@ class _HomePageState extends State<HomePage> {
       debugShowCheckedModeBanner: false,
       home: Scaffold(
         backgroundColor: const Color.fromARGB(255, 243, 246, 244),
-
         // extendBodyBehindAppBar: true,
         body: ScrollConfiguration(
           behavior: ScrollConfiguration.of(
@@ -74,7 +74,7 @@ class _HomePageState extends State<HomePage> {
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         child: Text(
                           getGreeting(),
-                          style: GoogleFonts.michroma(
+                          style: TextStyle(
                             color: const Color.fromARGB(255, 11, 11, 12),
                             fontSize: 28,
                             fontWeight: FontWeight.w600,
@@ -249,34 +249,46 @@ class _HomePageState extends State<HomePage> {
               SliverPadding(
                 padding: EdgeInsets.all(12),
                 sliver: SliverToBoxAdapter(
-                  child: Container(
-                    height: 110,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      color: const Color.fromARGB(255, 220, 227, 230),
-                      border: Border.all(width: 1, color: Colors.grey),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Financial Tools',
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          // Text(
-                          //   'Subtitle and Attributes and others',
-                          //   style: const TextStyle(
-                          //     fontSize: 13,
-                          //     color: Colors.grey,
-                          //   ),
-                          // ),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomeScreen()),
+                      );
+                    },
+                    child: Container(
+                      height: 110,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: [
+                          BoxShadow(color: Colors.black, spreadRadius: 1),
                         ],
+                        color: const Color.fromARGB(255, 220, 227, 230),
+                        //Color.fromARGB(255, 184, 223, 239),
+                        border: Border.all(width: 1, color: Colors.grey),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'FINANCIAL TOOLS',
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            // Text(
+                            //   'Subtitle and Attributes and others',
+                            //   style: const TextStyle(
+                            //     fontSize: 13,
+                            //     color: Colors.grey,
+                            //   ),
+                            // ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

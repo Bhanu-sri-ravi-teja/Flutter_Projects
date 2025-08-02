@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:image_picker/image_picker.dart';
@@ -23,84 +22,94 @@ class _AiChatScreenState extends State<AiChatScreen> {
     super.initState();
     _model = GenerativeModel(
       model: 'gemini-1.5-flash',
-      apiKey: 'AIzaSyCLdYo19zOp7a4lNoagfMRnSUSr8BUGPjo',
+      apiKey: 'YOUR_API_KEY', // Replace with your actual key
     );
   }
 
   Widget _buildHighlightedText(String text) {
     final keywords = [
-      'tablet',
-      'symptom',
-      'doctor',
-      'fever',
-      'pain',
-      'cold',
-      'cough',
-      'headache',
-      'consult',
-      'medicine',
-      'dolo',
-      'paracetamol',
-      'azithromycin',
-      'crocin',
-      'ibuprofen',
-      'cetirizine',
-      'vomiting',
-      'diarrhea',
-      'infection',
-      'dose',
-      'prescription',
-      'antibiotic',
-      'home',
-      'remedy',
-      'prescribed',
-      'relief',
+      'tablet', 'symptom', 'doctor', 'fever', 'pain', 'cold', 'cough',
+      'headache', 'consult', 'medicine', 'dolo', 'paracetamol',
+      'azithromycin', 'crocin', 'ibuprofen', 'cetirizine', 'vomiting',
+      'diarrhea', 'infection', 'dose', 'prescription', 'antibiotic',
+      'home', 'remedy', 'prescribed', 'relief',
     ];
 
-    final pattern = RegExp(r'\b\w+\b'); // Matches words only
-    final spans = <TextSpan>[];
+    final disclaimerPhrases = [
+      'this advice is not a substitute for professional medical consultation',
+      'not a substitute for medical advice',
+      'this is not a medical diagnosis',
+    ];
 
-    int currentIndex = 0;
+    final lines = text.trim().split('\n');
+    final List<TextSpan> spans = [];
+    bool disclaimerShown = false;
 
-    for (final match in pattern.allMatches(text)) {
-      if (match.start > currentIndex) {
-        // Add non-word characters (spaces, punctuation) before this word
-        spans.add(
-          TextSpan(
-            text: text.substring(currentIndex, match.start),
-            style: const TextStyle(color: Colors.black),
-          ),
-        );
+    for (var line in lines) {
+      final lowerLine = line.toLowerCase().trim();
+
+      if (disclaimerPhrases.any((phrase) => lowerLine.contains(phrase))) {
+        if (!disclaimerShown) {
+          spans.add(const TextSpan(
+            text: "\nNote: This is not a substitute for professional medical advice.\n",
+            style: TextStyle(
+              fontWeight: FontWeight.w500,
+              fontSize: 14,
+              color: Colors.grey,
+              fontStyle: FontStyle.italic,
+            ),
+          ));
+          disclaimerShown = true;
+        }
+        continue;
       }
 
-      final word = match.group(0)!;
-      final isKeyword = keywords.contains(word.toLowerCase());
+      final isBullet = line.startsWith('-') || RegExp(r'^\d+[.)]').hasMatch(line);
 
-      spans.add(
-        TextSpan(
+      if (isBullet) {
+        spans.add(TextSpan(
+          text: line + '\n',
+          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black),
+        ));
+        continue;
+      }
+
+      final pattern = RegExp(r'\b\w+\b');
+      int currentIndex = 0;
+      for (final match in pattern.allMatches(line)) {
+        if (match.start > currentIndex) {
+          spans.add(TextSpan(
+            text: line.substring(currentIndex, match.start),
+            style: const TextStyle(color: Colors.black),
+          ));
+        }
+
+        final word = match.group(0)!;
+        final isKeyword = keywords.contains(word.toLowerCase());
+
+        spans.add(TextSpan(
           text: word,
           style: TextStyle(
             fontWeight: isKeyword ? FontWeight.bold : FontWeight.normal,
             color: Colors.black,
           ),
-        ),
-      );
+        ));
 
-      currentIndex = match.end;
-    }
+        currentIndex = match.end;
+      }
 
-    // Add any remaining text after the last match
-    if (currentIndex < text.length) {
-      spans.add(
-        TextSpan(
-          text: text.substring(currentIndex),
+      if (currentIndex < line.length) {
+        spans.add(TextSpan(
+          text: line.substring(currentIndex),
           style: const TextStyle(color: Colors.black),
-        ),
-      );
+        ));
+      }
+
+      spans.add(const TextSpan(text: '\n'));
     }
 
     return RichText(
-      text: TextSpan(children: spans, style: TextStyle(fontSize: 18)),
+      text: TextSpan(children: spans, style: const TextStyle(fontSize: 16)),
     );
   }
 
@@ -118,9 +127,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                 title: const Text('Pick from Gallery'),
                 onTap: () async {
                   Navigator.pop(context);
-                  final pickedFile = await picker.pickImage(
-                    source: ImageSource.gallery,
-                  );
+                  final pickedFile = await picker.pickImage(source: ImageSource.gallery);
                   if (pickedFile != null) {
                     setState(() {
                       _image = File(pickedFile.path);
@@ -133,9 +140,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                 title: const Text('Take a Photo'),
                 onTap: () async {
                   Navigator.pop(context);
-                  final pickedFile = await picker.pickImage(
-                    source: ImageSource.camera,
-                  );
+                  final pickedFile = await picker.pickImage(source: ImageSource.camera);
                   if (pickedFile != null) {
                     setState(() {
                       _image = File(pickedFile.path);
@@ -162,11 +167,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
       final response = await _model.generateContent([
         Content.multi([
           TextPart(
-            '''You are a helpful medical assistant. Your role is to either provide recommendations based on user-described symptoms or to identify a tablet from an uploaded photo. 
+            '''You are a helpful medical assistant. Your role is to either provide recommendations based on user-described symptoms or to identify a tablet from an uploaded photo.
 
-If the user provides an image of a tablet, identify the tablet, state its name, and explain its use. 
+If the user provides an image of a tablet, identify the tablet, state its name, and explain its use.
 
-If the user describes their symptoms, provide a direct and actionable recommendation. If the symptoms are mild, suggest a specific over-the-counter medication or a simple home remedy. If the symptoms are moderate or severe, strongly recommend consulting a doctor. Provide brief, simple tips for symptom relief. Do not provide a detailed diagnosis or description of the medical condition. 
+If the user describes their symptoms, provide a direct and actionable recommendation. If the symptoms are mild, suggest a specific over-the-counter medication or a simple home remedy. If the symptoms are moderate or severe, strongly recommend consulting a doctor. Provide brief, simple tips for symptom relief. Do not provide a detailed diagnosis or description of the medical condition.
 
 Always include a disclaimer that your advice is not a substitute for professional medical consultation.''',
           ),
@@ -184,8 +189,7 @@ Always include a disclaimer that your advice is not a substitute for professiona
       setState(() {
         _chatHistory.add({
           'role': 'model',
-          'text':
-              'Sorry, I am having trouble connecting. Please try again later. Error: $e',
+          'text': 'Sorry, I am having trouble connecting. Please try again later.\nError: $e',
         });
       });
     } finally {
@@ -204,17 +208,16 @@ Always include a disclaimer that your advice is not a substitute for professiona
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
-
           end: Alignment.bottomRight,
           colors: [
             Colors.blue.shade100,
             Colors.blue.shade100,
             const Color.fromARGB(255, 247, 250, 199),
-            //Colors.yellow.shade200
           ],
         ),
       ),
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         backgroundColor: Colors.transparent,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
@@ -230,36 +233,50 @@ Always include a disclaimer that your advice is not a substitute for professiona
                 itemCount: _chatHistory.length,
                 itemBuilder: (context, index) {
                   final message = _chatHistory[index];
-                  return ListTile(
-                    title: Align(
-                      alignment:
-                          message['role'] == 'user'
-                              ? Alignment.topRight
-                              : Alignment.topLeft,
+                  final isUser = message['role'] == 'user';
+
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    child: Align(
+                      alignment: isUser
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.black12,
-                          borderRadius: BorderRadius.circular(16),
+                          color: isUser
+                              ? Colors.blue[200]
+                              : const Color.fromARGB(255, 240, 240, 240),
+                          borderRadius: BorderRadius.only(
+                            topLeft: const Radius.circular(16),
+                            topRight: const Radius.circular(16),
+                            bottomLeft: isUser
+                                ? const Radius.circular(16)
+                                : const Radius.circular(0),
+                            bottomRight: isUser
+                                ? const Radius.circular(0)
+                                : const Radius.circular(16),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.05),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: _buildHighlightedText(message['text']!),
+                        padding: const EdgeInsets.only(left: 12,right: 12,top: 12),
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.of(context).size.width * 0.8,
                         ),
+                        child: _buildHighlightedText(message['text']!),
                       ),
                     ),
-                    leading:
-                        message['role'] == 'user'
-                            ? const Icon(
-                              Icons.person,
-                              color: Colors.transparent,
-                            )
-                            : const Icon(Icons.smart_toy_outlined),
                   );
                 },
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.only(left: 10, right: 10, bottom: 20),
               child: Row(
                 children: [
                   Expanded(
@@ -269,15 +286,15 @@ Always include a disclaimer that your advice is not a substitute for professiona
                         hintText: 'Enter your symptoms...',
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(38),
-                          borderSide: BorderSide(color: Colors.black),
+                          borderSide: const BorderSide(color: Colors.black),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(38),
-                          borderSide: BorderSide(color: Colors.black),
+                          borderSide: const BorderSide(color: Colors.black),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(38),
-                          borderSide: BorderSide(color: Colors.black),
+                          borderSide: const BorderSide(color: Colors.black),
                         ),
                       ),
                       onSubmitted: (value) {
@@ -288,10 +305,9 @@ Always include a disclaimer that your advice is not a substitute for professiona
                     ),
                   ),
                   IconButton(
-                    icon:
-                        _isLoading
-                            ? const CircularProgressIndicator()
-                            : const Icon(Icons.send),
+                    icon: _isLoading
+                        ? const CircularProgressIndicator()
+                        : const Icon(Icons.send),
                     onPressed: _sendMessage,
                   ),
                   IconButton(

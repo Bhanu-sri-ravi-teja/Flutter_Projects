@@ -1,4 +1,5 @@
 import 'package:demo/screens/weather/weatherapi.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -78,7 +79,11 @@ class _WeatherCardState extends State<WeatherCard> {
 
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(34.0),
-          color: const Color.fromARGB(255, 174, 211, 223),
+          boxShadow: [BoxShadow(color: Colors.black, spreadRadius: 1)],
+          color:
+              kIsWeb
+                  ? Color.fromARGB(255, 174, 211, 223)
+                  : Colors.blue.shade200,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,7 +142,7 @@ class _WeatherCardState extends State<WeatherCard> {
                     height: 160,
                     width: 160,
                   ),
-                  SizedBox(width: 10,)
+                  SizedBox(width: 10),
                 ],
               ),
             ),
