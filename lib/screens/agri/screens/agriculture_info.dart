@@ -1,5 +1,6 @@
 import 'package:demo/screens/agri/screens/cropAdvisory.dart';
 import 'package:demo/screens/agri/screens/fertilizer_guide_screen.dart';
+import 'package:demo/screens/agri/screens/pestcontrol_screen.dart';
 import 'package:flutter/material.dart';
 
 class AgricultureInfoScreen extends StatefulWidget {
@@ -55,6 +56,9 @@ class _AgricultureInfoScreenState extends State<AgricultureInfoScreen> {
                             builder: (context) => FertilizerGuideScreen(),
                           ),
                         );
+                      }
+                      else if(index==2){
+                        Navigator.push(context,MaterialPageRoute(builder:(context)=>PestControlScreen()));
                       }
                     },
                     child: Padding(

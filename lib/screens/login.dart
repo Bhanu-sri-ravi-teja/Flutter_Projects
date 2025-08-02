@@ -14,7 +14,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Scaffold( 
       backgroundColor: Color.fromARGB(255, 3, 50, 32),
       body: Column(
         children: [
@@ -78,7 +78,7 @@ class _LoginPageState extends State<LoginPage> {
             alignment: Alignment(-1.1, 1),
             child: Transform.rotate(
               angle: 1.72,
-              child: Container(
+              child: SizedBox(
                 height: 150,
                 width: 150,
                 child: Image.asset('assets/images/dec1.png'),
