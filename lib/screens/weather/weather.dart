@@ -78,9 +78,12 @@ class _WeatherCardState extends State<WeatherCard> {
         height: MediaQuery.of(context).size.height * 0.25,
 
         decoration: BoxDecoration(
+          border: Border.all(),
           borderRadius: BorderRadius.circular(34.0),
           image:DecorationImage(image: AssetImage('assets/cloud.jpg'),fit: BoxFit.cover,opacity: 0.6 ) ,
-          boxShadow: [BoxShadow(color: Colors.black, spreadRadius: 1)],
+          boxShadow: [BoxShadow(
+            
+            color:   Colors.grey.shade500,spreadRadius: 0.50,blurRadius: 1,offset: Offset(4, 4))],
           color:
               kIsWeb
                   ? Color.fromARGB(255, 174, 211, 223)
