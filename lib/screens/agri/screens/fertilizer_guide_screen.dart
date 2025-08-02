@@ -1,5 +1,6 @@
 import 'package:demo/screens/agri/screens/fertilizer_recommendation_screen.dart';
 import 'package:demo/screens/agri/screens/message.dart';
+import 'package:demo/screens/agri/screens/nearby_fertilizer_shop_screen.dart';
 import 'package:flutter/material.dart';
 
 class FertilizerGuideScreen extends StatefulWidget {
@@ -21,11 +22,17 @@ class _FertilizerGuideState extends State<FertilizerGuideScreen> {
       "title": "Soil Fertility & Calculator",
       "subtitle": "Calculate fertilizer needs based on soil fertility",
     },
+     {
+      "icon": Icons.store_mall_directory,
+      "title": "Nearby Fertilizer",
+      "subtitle": "Find fertilizer shops near your location",
+    },
     {
       "icon": Icons.event_note_sharp,
       "title": "Do's & Dont's",
       "subtitle": "Guidelines for proper fertilizer usage",
     },
+   
   ];
   @override
   Widget build(BuildContext context) {
@@ -53,7 +60,13 @@ class _FertilizerGuideState extends State<FertilizerGuideScreen> {
                               builder: (context) => FertilizerRecomendation(),
                             ),
                           );
-                        } else if (index == 2) {
+                          
+                        } 
+                        else if(index==2){
+                           NearbyFertilizerShopsHelper.openNearbyFertilizerShops();
+
+                        }
+                        else if (index == 3) {
                           Navigator.push(
                             context,
                             MaterialPageRoute(builder: (context) => Message()),
