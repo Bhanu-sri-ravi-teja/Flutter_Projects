@@ -27,9 +27,10 @@ class _FertilizerRecomendationState extends State<FertilizerRecomendation> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => FertilizerFullDetails(
-                        details: fertilizerDetails[index],
-                      ),
+                      builder:
+                          (context) => FertilizerFullDetails(
+                            details: fertilizerDetails[index],
+                          ),
                     ),
                   );
                 },
@@ -39,23 +40,35 @@ class _FertilizerRecomendationState extends State<FertilizerRecomendation> {
                     color: Colors.green.shade50,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Center(
-                    child: ListTile(
-                      leading: SizedBox(
-                        height: 95, // set height
-                        width: 130, // set width
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(5),
-                          child: Image.asset(
-                            fertilizerDetails[index]['image'],
-                            fit: BoxFit.cover,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: Image.asset(
+                              fertilizerDetails[index]['image'],
+                              height: 125,
+                              width: 130,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
-                      ),
-                      title: Text(
-                        fertilizerDetails[index]['name'],
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                      ),
+                        const SizedBox(
+                          width: 12,
+                        ), // spacing between image and text
+                        Expanded(
+                          child: Text(
+                            fertilizerDetails[index]['name'],
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
