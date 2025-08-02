@@ -21,15 +21,23 @@ class _PestControlScreenState extends State<PestControlScreen> {
         itemCount: pestDetails.length,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
-          
+
           childAspectRatio: 3 / 4,
         ),
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.all(15),
             child: GestureDetector(
-              onTap: (){
-                Navigator.push(context,MaterialPageRoute(builder: (context)=> PestFullDetailsScreen(pestFullDetails: pestDetails[index])));
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder:
+                        (context) => PestFullDetailsScreen(
+                          pestFullDetails: pestDetails[index],
+                        ),
+                  ),
+                );
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -52,9 +60,24 @@ class _PestControlScreenState extends State<PestControlScreen> {
                         topLeft: Radius.circular(20),
                         topRight: Radius.circular(20),
                       ),
-                      child: Image.asset(pestDetails[index]['image'],fit: BoxFit.cover,width: double.infinity,height: 150),
+                      child: Image.asset(
+                        pestDetails[index]['image'],
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                        height: 150,
+                      ),
                     ),
-                    Text(pestDetails[index]['name']),
+                    SizedBox(height: 15),
+                    Center(
+                      child: Text(
+                        pestDetails[index]['name'],
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.green.shade700,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
