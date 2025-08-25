@@ -83,7 +83,7 @@ class _WeatherCardState extends State<WeatherCard> {
           image:DecorationImage(image: AssetImage('assets/cloud.jpg'),fit: BoxFit.cover,opacity: 0.6 ) ,
           boxShadow: [BoxShadow(
             
-            color:   Colors.grey.shade500,spreadRadius: 0.50,blurRadius: 1,offset: Offset(4, 4))],
+            color:   Colors.grey.shade200,spreadRadius: 0.50,blurRadius: 1,offset: Offset(4, 4))],
           color:
               kIsWeb
                   ? Color.fromARGB(255, 174, 211, 223)

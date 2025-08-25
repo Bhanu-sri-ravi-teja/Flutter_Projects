@@ -262,9 +262,9 @@ class _HomePageState extends State<HomePage> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
-                          BoxShadow(color: Colors.black, spreadRadius: 1),
+                          BoxShadow(color: const Color.fromARGB(255, 126, 125, 125), spreadRadius: 1),
                         ],
-                        color: const Color.fromARGB(255, 220, 227, 230),
+                        color: Color.fromARGB(255, 206, 219, 207),
                         //Color.fromARGB(255, 184, 223, 239),
                         border: Border.all(width: 1, color: Colors.grey),
                       ),
@@ -278,6 +278,7 @@ class _HomePageState extends State<HomePage> {
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
+                                color: Color.fromARGB(255, 19, 73, 25)
                               ),
                             ),
                             // Text(
