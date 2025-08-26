@@ -280,6 +280,7 @@ class _SignupState extends State<Signup> {
                                       debugPrint('Name: ${_nameCtrl.text}');
                                       debugPrint('Phone: ${_emailCtrl.text}');
                                       debugPrint('Password: ${_passCtrl.text}');
+                                      SignUp();
                                     }
                                   },
                                   style: ElevatedButton.styleFrom(
